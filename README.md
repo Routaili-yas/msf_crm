@@ -15,9 +15,39 @@ et contrat cadre générés automatiquement, collecte et contrôle des pièces, 
 | `.env.example` | Variables d'environnement à recopier dans `.env` |
 | `config/odoo.conf.example` | Configuration Odoo à recopier dans `config/odoo.conf` |
 | `backup/backup_crm.sh` | Sauvegarde quotidienne de la base et des fichiers (30 jours) |
+| `deploy/install_crm.sh` | Installation et déploiement complets sur un serveur Ubuntu |
 | `deploy/nginx/` | Exemple de proxy HTTPS nginx |
 
-## Installation
+## Installation sur un serveur neuf (recommandé)
+
+Prérequis : Ubuntu 22.04 ou 24.04, accès root, un nom de domaine pointant vers le serveur (enregistrement DNS A).
+
+```bash
+curl -fsSLO https://raw.githubusercontent.com/Routaili-yas/msf_crm/main/deploy/install_crm.sh
+sudo bash install_crm.sh install --domain crm.exemple.ma --email admin@exemple.ma
+```
+
+Le script installe Docker, PostgreSQL 16 et Odoo 19, déploie les modules, configure nginx avec HTTPS
+(Let's Encrypt), le pare-feu (22, 80, 443), la supervision (Uptime Kuma) et la sauvegarde quotidienne.
+Les identifiants générés sont dans `/opt/msf_crm/IDENTIFIANTS.txt` (lisible par root uniquement).
+
+Reprise des données d'un serveur existant (sauvegardes produites par `backup.sh`) :
+
+```bash
+sudo bash install_crm.sh install --domain crm.exemple.ma --email admin@exemple.ma \
+     --restore-db crm_AAAAMMJJ_HHMM.dump --restore-files filestore_AAAAMMJJ_HHMM.tgz
+```
+
+| Commande | Effet |
+|---|---|
+| `install_crm.sh update` | Sauvegarde, récupère la dernière version du code, met à jour les modules |
+| `install_crm.sh backup` | Sauvegarde immédiate (base + fichiers) |
+| `install_crm.sh api-key "Nom"` | Génère une clé pour l'API des leads (valable 1 an) |
+| `install_crm.sh status` | État des services |
+
+Copie externe des sauvegardes : `BACKUP_REMOTE=utilisateur@serveur:/chemin` dans `/etc/default/msf_crm_backup`.
+
+## Installation manuelle (serveur existant)
 
 1. Copier `.env.example` en `.env` et `config/odoo.conf.example` en `config/odoo.conf`, puis renseigner les secrets.
 2. `docker compose up -d`
