@@ -1,0 +1,36 @@
+<odoo>
+    <record id="view_agency_lead_documents_wizard_form" model="ir.ui.view">
+        <field name="name">agency.lead.documents.wizard.form</field>
+        <field name="model">agency.lead.documents.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Accord de principe et contrat">
+                <field name="lead_id" invisible="1"/>
+                <div class="d-flex flex-column gap-3">
+                    <div class="d-flex align-items-center justify-content-between border rounded p-3">
+                        <div>
+                            <div class="fw-bold"><i class="fa fa-file-pdf-o me-2 text-danger"/>Accord de principe</div>
+                            <field name="principle_attachment_id" readonly="1" options="{'no_open': True}" class="text-muted"/>
+                        </div>
+                        <button name="action_download_principle" type="object" class="btn-primary"
+                                icon="fa-download" string="Télécharger"/>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between border rounded p-3">
+                        <div>
+                            <div class="fw-bold"><i class="fa fa-file-pdf-o me-2 text-danger"/>Contrat</div>
+                            <field name="contract_attachment_id" readonly="1" options="{'no_open': True}" class="text-muted"/>
+                        </div>
+                        <button name="action_download_contract" type="object" class="btn-primary"
+                                icon="fa-download" string="Télécharger"/>
+                    </div>
+                </div>
+                <footer>
+                    <button name="action_regenerate" type="object" string="Régénérer les documents"
+                            icon="fa-refresh" class="btn-secondary"
+                            groups="agency_opening.group_agency_committee,agency_opening.group_agency_direction,agency_opening.group_agency_commercial"
+                            help="À utiliser après une correction des informations du client ou du modèle de contrat."/>
+                    <button string="Fermer" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

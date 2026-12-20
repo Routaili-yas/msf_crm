@@ -1,0 +1,29 @@
+services:
+  odoo:
+    image: odoo:19
+    container_name: odoo19_web
+    restart: unless-stopped
+    environment:
+      HOST: ${DB_HOST:?Set DB_HOST in .env}
+      PORT: ${DB_PORT:-5432}
+      USER: ${DB_USER:?Set DB_USER in .env}
+      PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+    ports:
+      - "${ODOO_BIND_ADDRESS:-127.0.0.1}:${ODOO_HTTP_PORT:-9080}:8069"
+      - "127.0.0.1:${ODOO_BUS_PORT:-9081}:8072"
+    volumes:
+      - ./web-data:/var/lib/odoo
+      - ./addons:/mnt/extra-addons
+      - ./config:/etc/odoo:ro
+    command:
+      - odoo
+      - --config=/etc/odoo/odoo.conf
+      - --workers=${ODOO_WORKERS:-2}
+      - --gevent-port=8072
+    networks:
+      - existing_odoo19
+
+networks:
+  existing_odoo19:
+    external: true
+    name: odoo19_default

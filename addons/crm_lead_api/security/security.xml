@@ -1,0 +1,7 @@
+<odoo>
+    <!-- Seuls les membres de ce groupe peuvent utiliser l'API de création de leads -->
+    <record id="group_lead_api" model="res.groups">
+        <field name="name">Lead API (intégration)</field>
+        <field name="comment">Comptes techniques autorisés à créer des leads via /api/v1/leads.</field>
+    </record>
+</odoo>

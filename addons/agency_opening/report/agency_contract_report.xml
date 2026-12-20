@@ -1,0 +1,23 @@
+<odoo>
+    <record id="action_report_agency_contract" model="ir.actions.report">
+        <field name="name">Contrat</field>
+        <field name="model">crm.lead</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">agency_opening.report_agency_contract</field>
+        <field name="report_file">agency_opening.report_agency_contract</field>
+        <field name="print_report_name">'Contrat - %s' % (object.contact_name or object.partner_name or object.name)</field>
+        <field name="group_ids" eval="[(4, ref('agency_opening.group_agency_committee')), (4, ref('agency_opening.group_agency_direction')), (4, ref('agency_opening.group_agency_commercial')), (4, ref('agency_opening.group_agency_adv'))]"/>
+    </record>
+
+    <template id="report_agency_contract">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="lead">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <t t-out="lead._agency_contract_body()"/>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

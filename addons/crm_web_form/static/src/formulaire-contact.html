@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formulaire de contact</title>
+<!--
+  Formulaire de contact -> lead CRM Odoo (module crm_web_form).
+  Configuration : ODOO_URL dans le <script> en bas de page.
+  Si cette page est servie en HTTPS, Odoo doit l'être aussi.
+-->
+<style>
+  :root {
+    --teal: #0f7f86; --teal-dark: #0a5f65; --page: #1d5b6e;
+    --text: #1f2d33; --muted: #6b7c83; --line: #d3dde0; --err: #c0392b; --ok: #1e7a4c;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: var(--page); color: var(--text);
+         font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         display: flex; align-items: flex-start; justify-content: center; padding: 40px 16px; }
+  .card { background: #fff; width: 100%; max-width: 480px; padding: 22px 22px 26px;
+          box-shadow: 0 10px 30px rgba(0, 0, 0, .25); }
+  h1 { color: var(--teal); font-size: 2rem; margin: 0 0 16px; font-weight: 700; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .full { grid-column: 1 / -1; }
+  .half { grid-column: 1 / 2; }
+  input[type=text], input[type=email], input[type=tel], select, textarea {
+    width: 100%; padding: 11px 12px; font: inherit; font-size: .85rem; color: var(--text);
+    background: #fff; border: 1px solid var(--line); border-radius: 3px; }
+  input::placeholder, textarea::placeholder { color: var(--muted); }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--teal);
+    box-shadow: 0 0 0 2px rgba(15, 127, 134, .15); }
+  .invalid input, .invalid select, .invalid textarea { border-color: var(--err); }
+  .service-label { font-size: .8rem; color: var(--muted); margin: 2px 0 4px; display: block; }
+  select { appearance: none; padding-right: 36px; color: var(--muted);
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23506066' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center; }
+  select.filled { color: var(--text); }
+  textarea { min-height: 80px; resize: vertical; }
+  .upload { display: flex; align-items: center; gap: 10px; font-size: .8rem; color: var(--muted); flex-wrap: wrap; }
+  .upload label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; color: var(--text);
+    border: 1px solid var(--line); border-radius: 3px; padding: 7px 10px; font-size: .8rem; background: #fff; }
+  .upload label:hover { border-color: var(--teal); }
+  .upload input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .upload .name { color: var(--text); }
+  .consent { display: flex; gap: 8px; align-items: flex-start; font-size: .75rem; color: var(--muted); margin-top: 4px; }
+  .consent input { margin-top: 2px; }
+  .consent a { color: var(--teal); }
+  .note { font-size: .72rem; color: var(--muted); margin: 10px 0 18px; }
+  .err { color: var(--err); font-size: .75rem; margin-top: 3px; }
+  .err:empty { display: none; }
+  .alert { background: #fdecea; color: var(--err); padding: 10px 12px; border-radius: 3px; font-size: .85rem; margin-bottom: 12px; }
+  .btn { background: var(--teal); color: #fff; border: 0; border-radius: 3px; padding: 11px 18px;
+         font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; }
+  .btn:hover { background: var(--teal-dark); }
+  .btn[disabled] { opacity: .6; cursor: wait; }
+  .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .success { text-align: center; padding: 20px 6px; }
+  .success .icon { width: 56px; height: 56px; border-radius: 50%; background: #e7f5ee; color: var(--ok);
+    display: inline-flex; align-items: center; justify-content: center; font-size: 1.8rem; }
+  .success a { color: var(--teal); }
+  [hidden] { display: none !important; }
+  @media (max-width: 480px) {
+    .grid { grid-template-columns: 1fr; }
+    .half { grid-column: 1 / -1; }
+    h1 { font-size: 1.6rem; }
+    .btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Formulaire de contact</h1>
+
+  <div id="success" class="success" hidden>
+    <div class="icon">✓</div>
+    <h2>Merci, votre demande a bien été envoyée.</h2>
+    <p>Nos équipes vous répondront dans les plus brefs délais.</p>
+    <p><a href="" id="again">Envoyer une autre demande</a></p>
+  </div>
+
+  <form id="contact_form" novalidate>
+    <div id="form_error" class="alert" role="alert" hidden></div>
+    <div class="hp" aria-hidden="true"><input type="text" name="fax" tabindex="-1" autocomplete="off"></div>
+
+    <div class="grid">
+      <div data-field="last_name">
+        <input type="text" name="last_name" placeholder="Nom*" aria-label="Nom" maxlength="80" autocomplete="family-name" required>
+        <div class="err"></div>
+      </div>
+      <div data-field="first_name">
+        <input type="text" name="first_name" placeholder="Prénom*" aria-label="Prénom" maxlength="80" autocomplete="given-name" required>
+        <div class="err"></div>
+      </div>
+      <div data-field="email">
+        <input type="email" name="email" placeholder="Adresse Email*" aria-label="Adresse email" maxlength="120" autocomplete="email" required>
+        <div class="err"></div>
+      </div>
+      <div data-field="phone">
+        <input type="tel" name="phone" placeholder="Téléphone*" aria-label="Téléphone" maxlength="20" autocomplete="tel" required>
+        <div class="err"></div>
+      </div>
+      <div data-field="company_name">
+        <input type="text" name="company_name" placeholder="Nom de la société*" aria-label="Nom de la société" maxlength="120" autocomplete="organization" required>
+        <div class="err"></div>
+      </div>
+      <div data-field="job_title">
+        <input type="text" name="job_title" placeholder="Poste dans la société*" aria-label="Poste dans la société" maxlength="120" autocomplete="organization-title" required>
+        <div class="err"></div>
+      </div>
+      <div data-field="website">
+        <input type="text" name="website" placeholder="Site web*" aria-label="Site web" maxlength="200" autocomplete="url" required>
+        <div class="err"></div>
+      </div>
+      <div data-field="city">
+        <input type="text" name="city" placeholder="Ville*" aria-label="Ville" maxlength="80" list="city_list" autocomplete="address-level2" required>
+        <datalist id="city_list"></datalist>
+        <div class="err"></div>
+      </div>
+
+      <div class="full" data-field="service">
+        <label class="service-label" for="service">Service* :</label>
+        <!-- Adaptez la liste : la valeur choisie devient une étiquette du lead dans Odoo. -->
+        <select id="service" name="service" required>
+          <option value="">Choisir une option</option>
+          <option>Devenir partenaire / Ouvrir une agence</option>
+          <option>Transfert d'argent</option>
+          <option>Paiement de factures</option>
+          <option>Solutions entreprises</option>
+          <option>Partenariat</option>
+          <option>Autre demande</option>
+        </select>
+        <div class="err"></div>
+      </div>
+
+      <div class="full" data-field="message">
+        <textarea name="message" placeholder="Message*" aria-label="Message" maxlength="5000" required></textarea>
+        <div class="err"></div>
+      </div>
+
+      <div class="full" data-field="attachment">
+        <div class="upload">
+          <label for="attachment">
+            <svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path fill="#1f2d33" d="M12.9 4.5A5 5 0 0 0 3.2 3.6 4 4 0 0 0 4 11.5h8.5a3.5 3.5 0 0 0 .4-7zM9 7v2.5H7V7H5l3-3 3 3H9z"/></svg>
+            Upload File
+          </label>
+          <input type="file" id="attachment" name="attachment"
+                 accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx,.xls,.xlsx">
+          <span class="name" id="file_name">Taille max du fichier 10 Mo.</span>
+        </div>
+        <div class="err"></div>
+      </div>
+
+      <div class="full" data-field="consent">
+        <label class="consent">
+          <input type="checkbox" name="consent" required>
+          <span>J'ai lu et j'accepte les <a href="#" target="_blank" rel="noopener">conditions générales d'utilisations</a>
+          notamment la mention relative à la protection des données personnelles</span>
+        </label>
+        <div class="err"></div>
+      </div>
+    </div>
+
+    <p class="note">Le traitement relatif à l'utilisation du site web www.cashplus.ma a été notifié à la CNDP
+      et a fait l'objet du récépissé n° 2021/E/209 du 23/04/2021.</p>
+
+    <button type="submit" class="btn" id="submit_btn">Envoyer votre demande</button>
+  </form>
+</div>
+
+<script>
+(function () {
+  // ===== Configuration =====================================================
+  // Vide = la page est servie par Odoo lui-même.
+  // Si vous hébergez ce fichier sur un autre site, mettez l'adresse d'Odoo,
+  // ex. 'https://erp.exemple.ma' (sans / final).
+  var ODOO_URL = '';
+  var ENDPOINT = ODOO_URL + '/crm_web_form/lead';
+  var MAX_FILE_SIZE = 10 * 1024 * 1024;
+  // =========================================================================
+
+  var form = document.getElementById('contact_form');
+  var btn = document.getElementById('submit_btn');
+  var formError = document.getElementById('form_error');
+  var fileInput = document.getElementById('attachment');
+  var fileName = document.getElementById('file_name');
+  var service = document.getElementById('service');
+  var DEFAULT_FILE_TEXT = fileName.textContent;
+
+  // L'erreur d'un champ disparaît dès qu'on le corrige.
+  form.addEventListener('input', clearFieldError);
+  form.addEventListener('change', clearFieldError);
+  function clearFieldError(ev) {
+    var box = ev.target.closest('[data-field]');
+    if (!box || !box.classList.contains('invalid')) return;
+    box.classList.remove('invalid');
+    box.querySelector('.err').textContent = '';
+    if (!form.querySelector('.invalid')) formError.hidden = true;
+  }
+
+  // Suggestions de villes (liste paramétrée dans Odoo) ; saisie libre possible.
+  fetch(ODOO_URL + '/crm_web_form/cities')
+    .then(function (r) { return r.ok ? r.json() : { cities: [] }; })
+    .then(function (data) {
+      var list = document.getElementById('city_list');
+      (data.cities || []).forEach(function (name) {
+        var opt = document.createElement('option');
+        opt.value = name;
+        list.appendChild(opt);
+      });
+    })
+    .catch(function () { /* sans suggestions, le champ reste utilisable */ });
+
+  service.addEventListener('change', function () { service.classList.toggle('filled', !!service.value); });
+  fileInput.addEventListener('change', function () {
+    fileName.textContent = fileInput.files[0] ? fileInput.files[0].name : DEFAULT_FILE_TEXT;
+  });
+
+  function clearErrors() {
+    formError.hidden = true;
+    form.querySelectorAll('[data-field]').forEach(function (box) {
+      box.classList.remove('invalid');
+      box.querySelector('.err').textContent = '';
+    });
+  }
+
+  function showErrors(errors) {
+    var first = null;
+    Object.keys(errors).forEach(function (key) {
+      var box = form.querySelector('[data-field="' + key + '"]');
+      if (box) {
+        box.classList.add('invalid');
+        box.querySelector('.err').textContent = errors[key];
+        first = first || box;
+      } else {
+        formError.textContent = errors[key];
+        formError.hidden = false;
+      }
+    });
+    if (formError.hidden && first) {
+      formError.textContent = 'Merci de corriger les champs signalés.';
+      formError.hidden = false;
+    }
+    formError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function localChecks() {
+    var errors = {};
+    var required = { last_name: 'Nom', first_name: 'Prénom', email: 'Adresse email', phone: 'Téléphone',
+      company_name: 'Nom de la société', job_title: 'Poste dans la société', website: 'Site web', city: 'Ville',
+      service: 'Service', message: 'Message' };
+    Object.keys(required).forEach(function (k) {
+      if (!form.elements[k].value.trim()) errors[k] = required[k] + ' obligatoire.';
+    });
+    var email = form.elements.email.value.trim();
+    if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) errors.email = 'Adresse email invalide.';
+    var phone = form.elements.phone.value.trim();
+    if (phone && !/^\+?[0-9 ().-]{8,20}$/.test(phone)) errors.phone = 'Numéro de téléphone invalide.';
+    var file = fileInput.files[0];
+    if (file && file.size > MAX_FILE_SIZE) errors.attachment = 'Fichier trop volumineux (10 Mo max.).';
+    if (!form.elements.consent.checked) errors.consent = "Vous devez accepter les conditions générales d'utilisation.";
+    return errors;
+  }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    clearErrors();
+    var errors = localChecks();
+    if (Object.keys(errors).length) { showErrors(errors); return; }
+
+    btn.disabled = true;
+    btn.textContent = 'Envoi en cours…';
+    var data = new FormData(form);
+    // Lien réel de la page du formulaire (sans paramètres) -> champ Source du lead.
+    data.append('page_url', location.origin + location.pathname);
+    data.append('referrer', document.referrer || '');
+    fetch(ENDPOINT, { method: 'POST', body: data })
+      .then(function (resp) {
+        return resp.json().catch(function () {
+          return { ok: false, errors: { _form: 'Réponse inattendue du serveur (' + resp.status + ').' } };
+        });
+      })
+      .then(function (data) {
+        if (data.ok) {
+          form.hidden = true;
+          document.getElementById('success').hidden = false;
+        } else {
+          showErrors(data.errors || { _form: 'Une erreur est survenue, merci de réessayer.' });
+        }
+      })
+      .catch(function () {
+        showErrors({ _form: 'Impossible de joindre le serveur. Vérifiez votre connexion et réessayez.' });
+      })
+      .finally(function () {
+        btn.disabled = false;
+        btn.textContent = 'Envoyer votre demande';
+      });
+  });
+
+  document.getElementById('again').addEventListener('click', function (ev) {
+    ev.preventDefault();
+    form.reset();
+    service.classList.remove('filled');
+    fileName.textContent = DEFAULT_FILE_TEXT;
+    clearErrors();
+    document.getElementById('success').hidden = true;
+    form.hidden = false;
+  });
+})();
+</script>
+</body>
+</html>

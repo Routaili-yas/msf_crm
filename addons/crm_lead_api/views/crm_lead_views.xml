@@ -1,0 +1,27 @@
+<odoo>
+    <!-- Onglet Contacts > Marketing : lien exact d'où vient le lead (page, publication, publicité) -->
+    <record id="crm_lead_view_form_lead_api" model="ir.ui.view">
+        <field name="name">crm.lead.form.lead.api</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='lead']/group[@name='agency_legal']" position="after">
+                <group name="lead_api_referral" invisible="not (referral_agent_name or referral_agent_code or referral_agent_branch or business_activity or referral_region)">
+                    <group string="Apporteur (portail prospects)">
+                        <field name="referral_agent_name"/>
+                        <field name="referral_agent_code"/>
+                        <field name="referral_agent_branch"/>
+                    </group>
+                    <group string="Commerçant">
+                        <field name="business_activity"/>
+                        <field name="referral_region"/>
+                    </group>
+                </group>
+            </xpath>
+            <xpath expr="//page[@name='lead']//field[@name='source_id']" position="after">
+                <field name="api_source_url" widget="url" invisible="not api_source_url"/>
+                <field name="api_client" invisible="not api_client"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

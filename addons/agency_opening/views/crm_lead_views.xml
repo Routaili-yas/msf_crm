@@ -1,0 +1,269 @@
+<odoo>
+    <record id="crm_lead_view_form_agency_opening" model="ir.ui.view">
+        <field name="name">crm.lead.form.agency.opening</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <!-- Le pipeline d'agence est piloté par agency_status : la barre d'étapes standard est masquée. -->
+            <xpath expr="//header/field[@name='stage_id']" position="attributes">
+                <attribute name="invisible">is_agency_opening or not active or type == 'lead'</attribute>
+            </xpath>
+            <!-- Boutons standard « Gagné » / « Perdu » masqués pour tous les utilisateurs. -->
+            <xpath expr="//header/button[@name='action_set_won_rainbowman']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//header/button[@data-hotkey='l']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <!-- Dossier d'agence : le montant, la probabilité et la date de clôture ne s'appliquent pas. -->
+            <xpath expr="//div[hasclass('oe_title')]/h2" position="attributes">
+                <attribute name="invisible">is_agency_opening</attribute>
+            </xpath>
+            <xpath expr="//label[@for='date_deadline']" position="attributes">
+                <attribute name="invisible">is_agency_opening</attribute>
+            </xpath>
+            <xpath expr="//div[field[@name='date_deadline']]" position="attributes">
+                <attribute name="invisible">is_agency_opening</attribute>
+            </xpath>
+
+            <!-- Onglet Contacts : identification légale et localisation du local, puis Marketing / Propriété -->
+            <xpath expr="//page[@name='lead']//field[@name='website']" position="after">
+                <field name="contact_cin" invisible="not is_agency_opening"/>
+                <field name="contact_cin_file" filename="contact_cin_filename" invisible="not is_agency_opening"/>
+                <field name="contact_cin_filename" invisible="1"/>
+                <field name="contact_education_level" invisible="not is_agency_opening"/>
+            </xpath>
+            <xpath expr="//page[@name='lead']/group" position="after">
+                <group name="agency_legal" invisible="not is_agency_opening">
+                    <group string="Identification légale">
+                        <field name="company_legal_type" string="Type"/>
+                        <field name="company_owner"/>
+                        <field name="company_currency" invisible="1"/>
+                        <field name="company_capital"/>
+                        <field name="company_patente"/>
+                        <label for="company_rc_number" string="Registre de commerce"/>
+                        <div class="o_row">
+                            <field name="company_rc_number" placeholder="N° RC" nolabel="1"/>
+                            <span class="text-muted">de</span>
+                            <field name="company_rc_court" placeholder="Ville du tribunal" nolabel="1"/>
+                        </div>
+                        <field name="company_if"/>
+                        <field name="company_ice" placeholder="15 chiffres"/>
+                    </group>
+                    <group string="Localisation du local">
+                        <label for="premises_latitude" string="Coordonnées GPS"/>
+                        <div class="o_row">
+                            <field name="premises_latitude" placeholder="Latitude" nolabel="1"/>
+                            <field name="premises_longitude" placeholder="Longitude" nolabel="1"/>
+                        </div>
+                        <field name="premises_map_url" widget="url" string="Carte" text="Ouvrir dans Google Maps"
+                               invisible="not premises_map_url"/>
+                    </group>
+                </group>
+                <group name="agency_lead_misc"/>
+            </xpath>
+            <xpath expr="//group[@name='agency_lead_misc']" position="inside">
+                <xpath expr="//page[@name='lead']/group/group[3]" position="move"/>
+                <xpath expr="//page[@name='lead']/group/group[@name='Misc']" position="move"/>
+            </xpath>
+            <xpath expr="//header" position="inside">
+                <!-- E2 Qualification : Sales -->
+                <button name="action_agency_qualify_ok" type="object" string="Qualifier OK"
+                        class="btn-primary" groups="agency_opening.group_agency_esales"
+                        invisible="not is_agency_opening or agency_status != 'qualification'"/>
+                <button name="action_agency_open_non_qualify_wizard" type="object" string="Qualifier KO"
+                        groups="agency_opening.group_agency_esales"
+                        invisible="not is_agency_opening or agency_status != 'qualification'"/>
+                <!-- E3 Qualifié : Commercial -->
+                <button name="action_agency_submit_committee" type="object" string="Soumettre au comité"
+                        class="btn-primary" groups="agency_opening.group_agency_commercial"
+                        invisible="not is_agency_opening or agency_status != 'qualified'"/>
+                <!-- E4 Comité de validation -->
+                <button name="action_agency_committee_validate" type="object" string="Signer / valider"
+                        class="btn-primary" groups="agency_opening.group_agency_committee"
+                        invisible="not is_agency_opening or agency_status != 'committee' or committee_user_has_voted"/>
+                <button name="action_agency_open_committee_refuse_wizard" type="object" string="Refuser"
+                        groups="agency_opening.group_agency_committee"
+                        invisible="not is_agency_opening or agency_status != 'committee' or committee_user_has_voted"/>
+                <!-- E5 Accord de principe -->
+                <button name="action_agency_confirm_principle" type="object" string="Confirmer l'accord (OK)"
+                        class="btn-primary" groups="agency_opening.group_agency_committee"
+                        invisible="not is_agency_opening or agency_status != 'principle'"/>
+                <!-- E7 Contrôle ADV -->
+                <button name="action_agency_open_return_wizard" type="object" string="Retourner des pièces à corriger"
+                        groups="agency_opening.group_agency_adv"
+                        invisible="not is_agency_opening or agency_status != 'adv'"/>
+                <field name="agency_status" widget="statusbar"
+                       statusbar_visible="new,qualification,qualified,committee,principle,documents,adv,start"
+                       invisible="not is_agency_opening"/>
+            </xpath>
+
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_agency_open_documents" type="object" class="oe_stat_button" icon="fa-file-pdf-o"
+                        groups="agency_opening.group_agency_commercial,agency_opening.group_agency_committee,agency_opening.group_agency_direction,agency_opening.group_agency_adv"
+                        invisible="not is_agency_opening or agency_status not in ['principle', 'documents', 'adv', 'start']">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">Accord de principe</span>
+                        <span class="o_stat_text">&amp; contrat</span>
+                    </div>
+                </button>
+            </xpath>
+            <xpath expr="//sheet/notebook" position="before">
+                <!-- Lead classique : case pour le basculer en dossier d'ouverture d'agence -->
+                <group name="agency_opening_type" invisible="is_agency_opening">
+                    <group>
+                        <field name="is_agency_opening"/>
+                    </group>
+                </group>
+                <!-- Dossier d'agence : suivi et qualification E-Sales -->
+                <group name="agency_dossier" invisible="not is_agency_opening">
+                    <group string="Suivi du dossier">
+                        <field name="agency_sales_id" widget="many2one_avatar_user" readonly="1"/>
+                        <field name="agency_commercial_id" widget="many2one_avatar_user" readonly="1"/>
+                        <field name="agency_city_id" string="Ville" readonly="1" options="{'no_open': True}"/>
+                    </group>
+                    <group string="Qualification E-Sales">
+                        <!-- Modifiable uniquement par l'équipe E-Sales -->
+                        <field name="sales_observation" groups="agency_opening.group_agency_esales"
+                               readonly="agency_status not in ['new', 'qualification']"/>
+                        <field name="sales_has_premises" widget="radio" options="{'horizontal': true}"
+                               groups="agency_opening.group_agency_esales"
+                               readonly="agency_status not in ['new', 'qualification']"/>
+                        <field name="sales_observation" readonly="1" groups="!agency_opening.group_agency_esales"/>
+                        <field name="sales_has_premises" readonly="1" groups="!agency_opening.group_agency_esales"/>
+                    </group>
+                </group>
+                <div class="alert alert-danger" role="alert"
+                     invisible="not is_agency_opening or agency_status != 'non_qualified'">
+                    <strong>Lead non qualifié.</strong> <field name="non_qualification_reason" class="d-inline"/>
+                </div>
+            </xpath>
+
+            <xpath expr="//notebook" position="inside">
+                <!-- E2-E3 : localisation (RG3), photos et compte rendu de visite -->
+                <page string="Local &amp; visite" name="agency_visit" invisible="not is_agency_opening"
+                      groups="agency_opening.group_agency_esales,agency_opening.group_agency_commercial,agency_opening.group_agency_committee,agency_opening.group_agency_direction,agency_opening.group_agency_adv">
+                    <group>
+                        <group string="Secteur (affectation du commercial)">
+                            <field name="agency_region_id" options="{'no_create': True}"
+                                   readonly="agency_status not in ['new', 'qualification', 'qualified']"/>
+                            <field name="agency_zone_id" options="{'no_create': True}"
+                                   readonly="agency_status not in ['new', 'qualification', 'qualified']"/>
+                            <field name="agency_city_id" options="{'no_create': True}"
+                                   readonly="agency_status not in ['new', 'qualification', 'qualified']"/>
+                        </group>
+                        <group string="Visite du local">
+                            <!-- Type de personne : renseigné par le commercial lors de la visite (obligatoire) -->
+                            <field name="sales_person_type" widget="radio" options="{'horizontal': true}"
+                                   groups="agency_opening.group_agency_commercial"
+                                   readonly="agency_status not in ['qualified', 'documents']"
+                                   required="agency_status in ['qualified', 'documents']"/>
+                            <field name="sales_person_type" readonly="1"
+                                   groups="!agency_opening.group_agency_commercial"/>
+                            <field name="visit_date" readonly="agency_status != 'qualified'"/>
+                            <field name="premises_photo_ids" widget="many2many_binary"
+                                   readonly="agency_status != 'qualified'"/>
+                        </group>
+                    </group>
+                    <separator string="Compte rendu de visite"/>
+                    <field name="visit_report" nolabel="1" readonly="agency_status != 'qualified'"
+                           placeholder="Emplacement, superficie, visibilité, environnement commercial, avis du commercial..."/>
+                </page>
+
+                <!-- E4-E5 : comité et accord de principe -->
+                <page string="Comité &amp; accord" name="agency_committee"
+                      invisible="not is_agency_opening or agency_status in ['new', 'qualification', 'qualified', 'non_qualified']"
+                      groups="agency_opening.group_agency_commercial,agency_opening.group_agency_committee,agency_opening.group_agency_direction,agency_opening.group_agency_adv">
+                    <group>
+                        <group string="Comité de validation">
+                            <field name="committee_validation_count" string="Validations (2 requises)"/>
+                            <field name="committee_user_has_voted" invisible="1"/>
+                        </group>
+                        <group string="Accord de principe">
+                            <field name="principle_date"/>
+                            <field name="principle_attachment_id" invisible="1"/>
+                            <field name="contract_attachment_id" invisible="1"/>
+                            <field name="principle_confirmed_by"/>
+                            <field name="principle_confirmed_date"/>
+                        </group>
+                    </group>
+                    <field name="committee_vote_ids" nolabel="1" readonly="1">
+                        <list create="0" delete="0" edit="0"
+                              decoration-success="decision == 'validate'" decoration-danger="decision == 'refuse'">
+                            <field name="user_id"/>
+                            <field name="decision"/>
+                            <field name="comment"/>
+                            <field name="vote_date"/>
+                        </list>
+                    </field>
+                </page>
+
+                <!-- E6-E7 : pièces demandées et contrôle ADV -->
+                <page string="Pièces" name="agency_opening"
+                      invisible="not is_agency_opening or agency_status not in ['documents', 'adv', 'start']"
+                      groups="agency_opening.group_agency_commercial,agency_opening.group_agency_committee,agency_opening.group_agency_direction,agency_opening.group_agency_adv">
+                    <group>
+                        <field name="all_documents_valid" readonly="1"/>
+                    </group>
+                    <field name="checklist_ids" context="{'default_lead_id': id}" nolabel="1">
+                        <list editable="bottom" create="0" delete="0">
+                            <field name="name" readonly="1"/>
+                            <field name="document_file" filename="file_name" widget="binary"
+                                   string="Joindre le document" groups="agency_opening.group_agency_commercial"/>
+                            <field name="document_file" filename="file_name" widget="binary" readonly="1"
+                                   string="Document joint"
+                                   groups="agency_opening.group_agency_adv,agency_opening.group_agency_direction,agency_opening.group_agency_committee,!agency_opening.group_agency_commercial"/>
+                            <field name="file_name" column_invisible="True"/>
+                            <field name="state" string="Statut" readonly="1"
+                                   decoration-danger="state == 'non_conforme'" decoration-success="state == 'validee'"/>
+                            <field name="rejection_reason" string="Motif du rejet" readonly="1"/>
+                            <button name="action_open_document_upload" type="object" string="Corriger / compléter"
+                                    groups="agency_opening.group_agency_commercial"
+                                    invisible="state not in ['non_conforme', 'a_completer']"/>
+                            <button name="action_validate_document" type="object" string="Valider" class="btn-primary"
+                                    groups="agency_opening.group_agency_adv"
+                                    invisible="state not in ['recue', 'en_cours_controle'] or parent.agency_status != 'adv'"/>
+                            <button name="action_open_rejection_wizard" type="object" string="À corriger"
+                                    groups="agency_opening.group_agency_adv"
+                                    invisible="state not in ['recue', 'en_cours_controle'] or parent.agency_status != 'adv'"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="crm_lead_kanban_agency_documents" model="ir.ui.view">
+        <field name="name">crm.lead.kanban.agency.documents</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_case_kanban_view_leads"/>
+        <field name="arch" type="xml">
+            <xpath expr="//kanban/templates" position="before">
+                <field name="is_agency_opening"/>
+                <field name="agency_status"/>
+                <field name="all_documents_valid"/>
+            </xpath>
+            <xpath expr="//t[@t-name='card']" position="inside">
+                <widget name="web_ribbon" title="Pièces validées" bg_color="text-bg-success"
+                        invisible="not is_agency_opening or not all_documents_valid"/>
+                <widget name="web_ribbon" title="Pièces à fournir" bg_color="text-bg-warning"
+                        invisible="not is_agency_opening or agency_status not in ['documents', 'adv'] or all_documents_valid"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="crm_lead_view_search_agency_opening" model="ir.ui.view">
+        <field name="name">crm.lead.search.agency.opening</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.view_crm_case_opportunities_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <separator/>
+                <filter string="Ouvertures d'agence" name="agency_opening" domain="[('is_agency_opening', '=', True)]"/>
+                <filter string="À valider par le comité" name="agency_committee"
+                        domain="[('agency_status', '=', 'committee')]"/>
+                <filter string="Contrôle ADV" name="agency_adv" domain="[('agency_status', '=', 'adv')]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

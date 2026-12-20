@@ -1,0 +1,200 @@
+<odoo>
+    <record id="paperformat_accord_principe" model="report.paperformat">
+        <field name="name">Accord de principe (A4, marges réduites)</field>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">8</field>
+        <field name="margin_bottom">8</field>
+        <field name="margin_left">8</field>
+        <field name="margin_right">8</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="action_report_accord_principe" model="ir.actions.report">
+        <field name="name">Accord de principe</field>
+        <field name="model">crm.lead</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">agency_opening.report_accord_principe</field>
+        <field name="report_file">agency_opening.report_accord_principe</field>
+        <field name="paperformat_id" ref="paperformat_accord_principe"/>
+        <field name="print_report_name">'Accord de principe - %s' % (object.contact_name or object.partner_name or object.name)</field>
+        <field name="binding_model_id" ref="crm.model_crm_lead"/>
+        <field name="binding_type">report</field>
+        <field name="group_ids" eval="[(4, ref('agency_opening.group_agency_committee')), (4, ref('agency_opening.group_agency_direction')), (4, ref('agency_opening.group_agency_commercial')), (4, ref('agency_opening.group_agency_adv'))]"/>
+    </record>
+
+    <!-- Accord de principe bilingue (français / arabe), selon le modèle MSF. -->
+    <template id="report_accord_principe">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="lead">
+                <t t-set="company" t-value="lead.company_id or res_company"/>
+                <t t-set="dots" t-value="'....................................'"/>
+                <t t-set="date_txt" t-value="(lead.principle_date or context_timestamp(datetime.datetime.now())).strftime('%d/%m/%Y')"/>
+                <t t-set="address_txt" t-value="' '.join(filter(None, [lead.street, lead.street2, lead.zip]))"/>
+                <t t-set="city_txt" t-value="lead.agency_city_id.name or lead.city or ''"/>
+                <t t-set="gps_txt" t-value="('%s, %s' % (lead.premises_latitude, lead.premises_longitude)) if (lead.premises_latitude or lead.premises_longitude) else ''"/>
+                <t t-set="rc_txt" t-value="' - '.join(filter(None, [lead.company_rc_number, lead.company_rc_court]))"/>
+                <t t-set="is_company" t-value="(lead.sales_person_type == 'morale') if lead.sales_person_type else (bool(lead.partner_name or lead.company_rc_number) and lead.company_legal_type not in ('physique', 'auto'))"/>
+                <t t-call="web.basic_layout">
+                    <div class="page msf-accord">
+                        <style>
+                            .msf-accord { font-family: "DejaVu Sans", sans-serif; font-size: 8.6pt; line-height: 1.32; color: #000; }
+                            .msf-accord table.cols { width: 100%; border-collapse: collapse; table-layout: fixed; }
+                            .msf-accord td.col { width: 50%; vertical-align: top; border: 1px solid #000; padding: 8px 10px; }
+                            .msf-accord td.logo { border: none; padding: 0 0 6px 0; }
+                            .msf-accord td.logo img { height: 48px; width: 150px; }
+                            .msf-accord .rtl { direction: rtl; text-align: right; }
+                            .msf-accord h1 { font-size: 11pt; font-weight: bold; text-align: center; margin: 0 0 2px 0; }
+                            .msf-accord h2 { font-size: 9pt; font-weight: bold; text-align: center; margin: 0 0 6px 0; }
+                            .msf-accord h3 { font-size: 8.8pt; font-weight: bold; margin: 5px 0 1px 0; }
+                            .msf-accord p { margin: 0 0 2px 0; text-align: justify; }
+                            .msf-accord .val { font-weight: bold; }
+                            .msf-accord .sign { font-weight: bold; margin-top: 18px; min-height: 60px; }
+                        </style>
+                        <table class="cols">
+                            <tr>
+                                <td class="logo"><img t-if="company.logo" t-att-src="image_data_uri(company.logo)" alt="Logo"/></td>
+                                <td class="logo rtl"><img t-if="company.logo" t-att-src="image_data_uri(company.logo)" alt="Logo"/></td>
+                            </tr>
+                            <tr>
+                                <!-- ===================== FRANÇAIS ===================== -->
+                                <td class="col">
+                                    <h1>ACCORD DE PRINCIPE</h1>
+                                    <h2>Intégration au réseau Maymouna Services Financiers (MSF)</h2>
+                                    <p>À Casablanca, le <span class="val" t-out="date_txt"/></p>
+                                    <p>À l'attention de : M. / Mme <span class="val" t-out="lead.contact_name or dots"/></p>
+                                    <p>Société (le cas échéant) : <span class="val" t-out="lead.partner_name or dots"/></p>
+
+                                    <h3>1. Objet</h3>
+                                    <p>Suite à l'étude de votre demande, Maymouna Services Financiers (MSF) vous notifie son
+                                        <strong>accord de principe</strong>, sous réserve du respect des conditions ci-dessous,
+                                        pour l'ouverture d'un point de service MSF à :</p>
+                                    <p><strong>Adresse :</strong> <span class="val" t-out="address_txt or dots"/></p>
+                                    <p><strong>Ville :</strong> <span class="val" t-out="city_txt or dots"/></p>
+                                    <p>GPS (si applicable) : <span class="val" t-out="gps_txt"/></p>
+                                    <p>Le présent document réserve l'emplacement proposé et permet d'engager les démarches
+                                        préparatoires, sans constituer un contrat définitif.</p>
+
+                                    <h3>2. Qualité du signataire</h3>
+                                    <p>Le présent accord est signé par :</p>
+                                    <p>M. / Mme <span class="val" t-out="lead.contact_name or dots"/>, CIN N° <span class="val" t-out="lead.contact_cin or dots"/></p>
+                                    <p><t t-out="'☐' if is_company else '☒'"/> En son nom personnel</p>
+                                    <p><t t-out="'☒' if is_company else '☐'"/> En qualité de représentant légal de la société :
+                                        <span class="val" t-if="is_company" t-out="lead.partner_name"/></p>
+                                    <p>RC : <span class="val" t-out="rc_txt or dots"/></p>
+
+                                    <h3>3. Pack de bienvenue</h3>
+                                    <p>Le pack de bienvenue est consenti à titre gratuit après la signature du contrat-cadre
+                                        d'agent de paiement principal.</p>
+
+                                    <h3>4. Conditions et délais</h3>
+                                    <p>Le candidat dispose de 30 jours pour fournir l'original du dossier juridique requis.</p>
+                                    <p>Ce délai peut être prolongé de 30 jours pour les travaux et la mise en conformité.</p>
+                                    <p>Au-delà de 60 jours, l'accord devient caduc sans remboursement.</p>
+
+                                    <h3>5. Engagement de MSF</h3>
+                                    <p>À titre de mesure incitative, la commission octroyée sera à hauteur de cent pour cent
+                                        (100%) selon la grille tarifaire, et le système de commissionnement en vigueur, pendant
+                                        une période initiale de six (6) premiers mois de l'exploitation. Ce délai pourra être
+                                        prolongé pour une période supplémentaire maximale de six (6) mois dans le cas où le
+                                        chiffre d'affaires mensuel réalisé par l'Agent de Paiement Principal au cours de la
+                                        période précédente est inférieur à six mille (6.000) dirhams, dûment constaté par MSF.</p>
+                                    <p>Durant cette période supplémentaire, dès que le chiffre d'affaires mensuel dépasse
+                                        6.000 dirhams, la commission sera répartie selon le barème normal prévu par le système
+                                        de commissionnement en vigueur.</p>
+
+                                    <h3>6. Engagements du candidat</h3>
+                                    <p>Le candidat :</p>
+                                    <p>- Déclare ne relever d'aucune situation d'inéligibilité (fonctionnaire non autorisé,
+                                        incidents de paiement, casier judiciaire non vierge).</p>
+                                    <p>- S'engage à respecter le Cahier des Charges MSF annexé</p>
+                                    <p>- Accepte l'exclusivité d'exploitation pour MSF</p>
+                                    <p>- S'engage à respecter la loi 103-12, les obligations LBC/FT et les procédures MSF</p>
+                                    <p>Tout manquement peut entraîner la caducité de l'accord sans remboursement.</p>
+
+                                    <h3>7. Restitution du Pack Brand</h3>
+                                    <p>En cas de résiliation du contrat, le franchisé doit obligatoirement restituer à la
+                                        société l'intégralité du Pack Brand qui lui a été remis.</p>
+
+                                    <h3>8. Nature de l'accord</h3>
+                                    <p>Le présent accord :</p>
+                                    <p>- Ne constitue ni un contrat définitif ni une promesse irrévocable.</p>
+                                    <p>- Ne confère aucun droit d'exploitation avant signature du contrat définitif.</p>
+                                    <p>- Reste soumis aux validations internes MSF et aux vérifications KYC/LBC-FT</p>
+
+                                    <div class="sign">Maymouna Services Financiers</div>
+                                </td>
+
+                                <!-- ===================== ARABE ===================== -->
+                                <td class="col rtl" dir="rtl">
+                                    <h1>اتفاق مبدئي</h1>
+                                    <h2>الانضمام إلى شبكة ميمونة للخدمات المالية</h2>
+                                    <p>حرر بالدار البيضاء في: <span class="val" t-out="date_txt"/></p>
+                                    <p>إلى السيد(ة): <span class="val" t-out="lead.contact_name or dots"/></p>
+                                    <p>الشركة (إن وجدت): <span class="val" t-out="lead.partner_name or dots"/></p>
+
+                                    <h3>1. الموضوع</h3>
+                                    <p>بعد دراسة طلبكم، تشعركم شركة ميمونة للخدمات المالية (MSF) بمنحكم
+                                        <strong>اتفاقًا مبدئيًا</strong>، شريطة احترام الشروط الواردة أدناه، وذلك لفتح نقطة خدمة MSF في:</p>
+                                    <p><strong>العنوان:</strong> <span class="val" t-out="address_txt or dots"/></p>
+                                    <p><strong>المدينة:</strong> <span class="val" t-out="city_txt or dots"/></p>
+                                    <p>الإحداثيات (إن وجدت): <span class="val" dir="ltr" t-out="gps_txt"/></p>
+                                    <p>يهدف هذا الاتفاق إلى حجز الموقع المقترح وتمكينكم من الشروع في الإجراءات التحضيرية،
+                                        دون أن يشكل عقدًا نهائيًا.</p>
+
+                                    <h3>2. صفة الموقّع</h3>
+                                    <p>تم توقيع هذا الاتفاق من طرف:</p>
+                                    <p>السيد(ة): <span class="val" t-out="lead.contact_name or dots"/>
+                                        الحامل(ة) لبطاقة التعريف الوطنية رقم: <span class="val" t-out="lead.contact_cin or dots"/></p>
+                                    <p><t t-out="'☐' if is_company else '☒'"/> بصفته/بصفتها الشخصية</p>
+                                    <p><t t-out="'☒' if is_company else '☐'"/> بصفته/بصفتها الممثل القانوني للشركة:
+                                        <span class="val" t-if="is_company" t-out="lead.partner_name"/></p>
+                                    <p>السجل التجاري رقم: <span class="val" t-out="rc_txt or dots"/></p>
+
+                                    <h3>3. حزمة الانضمام</h3>
+                                    <p>تُمنح حزمة الانضمام مجانًا بعد التوقيع على العقد الإطار لوكيل الدفع الرئيسي.</p>
+
+                                    <h3>4. الشروط والآجال</h3>
+                                    <p>يتعين على المرشح، داخل أجل 30 يومًا، تقديم أصل الملف القانوني المطلوب.</p>
+                                    <p>يمكن تمديد الأجل 30 يومًا إضافية لأشغال التهيئة والمطابقة.</p>
+                                    <p>بعد 60 يومًا يصبح الاتفاق لاغيًا دون استرجاع المبالغ المؤداة.</p>
+
+                                    <h3>5. التزامات MSF</h3>
+                                    <p>على سبيل التحفيز، تُمنح العمولة المستحقة بنسبة مئة بالمائة (100%) وفق الجدول الوارد في
+                                        شبكة الأسعار ونظام العمولة المعمول به، خلال فترة أولية تمتد لستة (6) أشهر الأولى من
+                                        الاستغلال. ويمكن تمديد هذا الأجل لمدة إضافية أقصاها ستة (6) أشهر في حالة كان رقم
+                                        المعاملات الشهري المحقق من طرف وكيل الأداء الرئيسي خلال الفترة السابقة أقل من ستة آلاف
+                                        (6.000) درهم، وذلك بعد إثبات ذلك من قبل MSF.</p>
+                                    <p>خلال هذه المدة الإضافية، وبمجرد أن يتجاوز رقم المعاملات الشهري ستة آلاف (6.000) درهم،
+                                        يتم اقتسام العمولة حسب الجدول العادي المعتمد في نظام العمولات الساري المفعول.</p>
+
+                                    <h3>6. التزامات المرشح</h3>
+                                    <p>يصرح المرشح بأنه:</p>
+                                    <p>- لا يوجد في حالة عدم الأهلية (موظف غير مرخص له، سوابق في الأداء، سجل عدلي غير نظيف).</p>
+                                    <p>- يلتزم باحترام دفتر التحملات MSF المرفق.</p>
+                                    <p>- يقبل حصرية استغلال نقطة الخدمة لفائدة MSF.</p>
+                                    <p>- يلتزم باحترام القانون 103-12 ومتطلبات مكافحة غسل الأموال وتمويل الإرهاب وإجراءات MSF.</p>
+                                    <p>كل إخلال قد يؤدي إلى إلغاء الاتفاق دون تعويض.</p>
+
+                                    <h3>7. استرجاع حزمة العلامة التجارية</h3>
+                                    <p>في حالة فسخ العقد، يجب على صاحب الامتياز إرجاع حزمة العلامة التجارية كاملة إلى الشركة،
+                                        بجميع مكوناتها التي تم تسليمها إليه.</p>
+
+                                    <h3>8. طبيعة الاتفاق</h3>
+                                    <p>هذا الاتفاق:</p>
+                                    <p>- لا يشكل عقدًا نهائيًا ولا وعدًا ملزمًا.</p>
+                                    <p>- لا يمنح أي حق في الاستغلال قبل توقيع العقد النهائي.</p>
+                                    <p>- يظل خاضعًا لموافقات MSF الداخلية وفحوصات الامتثال (KYC/LBC-FT).</p>
+
+                                    <div class="sign" dir="ltr" style="text-align:left;">Candidat</div>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

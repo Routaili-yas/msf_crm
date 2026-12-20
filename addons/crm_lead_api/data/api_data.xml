@@ -1,0 +1,11 @@
+<odoo noupdate="1">
+    <record id="utm_medium_api" model="utm.medium">
+        <field name="name">API</field>
+    </record>
+    <!-- Compte technique : aucun mot de passe, ne peut pas se connecter à l'interface ; utilisé uniquement via sa clé d'API -->
+    <record id="user_lead_api" model="res.users">
+        <field name="name">API Leads (intégration)</field>
+        <field name="login">api.leads</field>
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_user'), ref('mail.group_mail_notification_type_inbox'), ref('crm_lead_api.group_lead_api')])]"/>
+    </record>
+</odoo>

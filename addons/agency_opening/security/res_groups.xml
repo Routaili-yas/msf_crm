@@ -1,0 +1,94 @@
+<odoo>
+    <record id="module_category_agency_opening" model="ir.module.category">
+        <field name="name">Gestion Agences</field>
+        <field name="sequence">35</field>
+    </record>
+
+    <record id="res_groups_privilege_agency_opening" model="res.groups.privilege">
+        <field name="name">Gestion Agences</field>
+        <field name="sequence">35</field>
+        <field name="category_id" ref="module_category_agency_opening"/>
+    </record>
+
+    <record id="group_agency_esales" model="res.groups">
+        <field name="name">E-Sales</field>
+        <field name="privilege_id" ref="res_groups_privilege_agency_opening"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user')), (4, ref('sales_team.group_sale_salesman'))]"/>
+    </record>
+    <record id="group_agency_commercial" model="res.groups">
+        <field name="name">Commercial</field>
+        <field name="privilege_id" ref="res_groups_privilege_agency_opening"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user')), (4, ref('sales_team.group_sale_salesman'))]"/>
+    </record>
+    <record id="group_agency_direction" model="res.groups">
+        <field name="name">Direction Commerciale / DG</field>
+        <field name="privilege_id" ref="res_groups_privilege_agency_opening"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user')), (4, ref('sales_team.group_sale_salesman'))]"/>
+    </record>
+    <record id="group_agency_adv" model="res.groups">
+        <field name="name">Service ADV</field>
+        <field name="privilege_id" ref="res_groups_privilege_agency_opening"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user')), (4, ref('sales_team.group_sale_salesman'))]"/>
+    </record>
+
+    <record id="group_agency_committee" model="res.groups">
+        <field name="name">Comité de validation</field>
+        <field name="privilege_id" ref="res_groups_privilege_agency_opening"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user')), (4, ref('sales_team.group_sale_salesman'))]"/>
+    </record>
+
+    <record id="rule_agency_lead_direction_adv" model="ir.rule">
+        <field name="name">Direction et ADV : dossiers d'agence</field>
+        <field name="model_id" ref="crm.model_crm_lead"/>
+        <field name="domain_force">[('is_agency_opening', '=', True)]</field>
+        <field name="groups" eval="[(4, ref('group_agency_direction')), (4, ref('group_agency_adv')), (4, ref('group_agency_committee'))]"/>
+    </record>
+    <record id="rule_agency_lead_esales" model="ir.rule">
+        <field name="name">E-Sales : dossiers d'agence en qualification</field>
+        <field name="model_id" ref="crm.model_crm_lead"/>
+        <field name="domain_force">['&amp;', ('is_agency_opening', '=', True), '&amp;', ('stage_id.name', 'in', ['Nouveau lead', 'Qualification', 'Qualifié', 'Non qualifié']), '|', '|', ('user_id', '=', user.id), ('user_id', '=', False), ('team_id.member_ids', 'in', [user.id])]</field>
+        <field name="groups" eval="[(4, ref('group_agency_esales'))]"/>
+    </record>
+    <!-- Le Sales garde la consultation de ses leads après la qualification
+         (le lead passe au commercial) : lecture seule, toutes étapes. -->
+    <record id="rule_agency_lead_esales_read_own" model="ir.rule">
+        <field name="name">E-Sales : consultation de ses leads d'agence</field>
+        <field name="model_id" ref="crm.model_crm_lead"/>
+        <field name="domain_force">[('is_agency_opening', '=', True), ('agency_sales_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_agency_esales'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_agency_lead_commercial" model="ir.rule">
+        <field name="name">Commercial : dossiers d'agence assignés</field>
+        <field name="model_id" ref="crm.model_crm_lead"/>
+        <field name="domain_force">['&amp;', ('is_agency_opening', '=', True), '|', '|', '|', ('user_id', '=', user.id), ('agency_commercial_id', '=', user.id), ('user_id', '=', False), ('team_id.member_ids', 'in', [user.id])]</field>
+        <field name="groups" eval="[(4, ref('group_agency_commercial'))]"/>
+    </record>
+    <record id="rule_agency_document_direction_adv" model="ir.rule">
+        <field name="name">Direction et ADV : pièces des dossiers d'agence</field>
+        <field name="model_id" ref="model_agency_lead_document"/>
+        <field name="domain_force">[('lead_id.is_agency_opening', '=', True)]</field>
+        <field name="groups" eval="[(4, ref('group_agency_direction')), (4, ref('group_agency_adv')), (4, ref('group_agency_committee'))]"/>
+    </record>
+    <record id="rule_agency_document_commercial" model="ir.rule">
+        <field name="name">Commercial : pièces de ses dossiers d'agence</field>
+        <field name="model_id" ref="model_agency_lead_document"/>
+        <field name="domain_force">['|', '|', ('lead_id.user_id', '=', user.id), ('lead_id.user_id', '=', False), ('lead_id.team_id.member_ids', 'in', [user.id])]</field>
+        <field name="groups" eval="[(4, ref('group_agency_commercial')), (4, ref('group_agency_esales'))]"/>
+    </record>
+    <record id="rule_agency_history_direction_adv" model="ir.rule">
+        <field name="name">Direction et ADV : historique des pièces d'agence</field>
+        <field name="model_id" ref="model_agency_lead_document_history"/>
+        <field name="domain_force">[('document_id.lead_id.is_agency_opening', '=', True)]</field>
+        <field name="groups" eval="[(4, ref('group_agency_direction')), (4, ref('group_agency_adv')), (4, ref('group_agency_committee'))]"/>
+    </record>
+    <record id="rule_agency_history_commercial" model="ir.rule">
+        <field name="name">Commercial : historique des pièces de ses dossiers</field>
+        <field name="model_id" ref="model_agency_lead_document_history"/>
+        <field name="domain_force">['|', '|', ('document_id.lead_id.user_id', '=', user.id), ('document_id.lead_id.user_id', '=', False), ('document_id.lead_id.team_id.member_ids', 'in', [user.id])]</field>
+        <field name="groups" eval="[(4, ref('group_agency_commercial')), (4, ref('group_agency_esales'))]"/>
+    </record>
+</odoo>

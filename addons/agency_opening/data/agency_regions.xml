@@ -1,0 +1,51 @@
+<odoo noupdate="1">
+    <!-- Les 12 régions du Maroc. Zones (ZT) et villes sont à saisir dans CRM > Configuration. -->
+    <record id="agency_region_01" model="agency.region">
+        <field name="name">Tanger-Tétouan-Al Hoceïma</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="agency_region_02" model="agency.region">
+        <field name="name">Oriental</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="agency_region_03" model="agency.region">
+        <field name="name">Fès-Meknès</field>
+        <field name="sequence">30</field>
+    </record>
+    <record id="agency_region_04" model="agency.region">
+        <field name="name">Rabat-Salé-Kénitra</field>
+        <field name="sequence">40</field>
+    </record>
+    <record id="agency_region_05" model="agency.region">
+        <field name="name">Béni Mellal-Khénifra</field>
+        <field name="sequence">50</field>
+    </record>
+    <record id="agency_region_06" model="agency.region">
+        <field name="name">Casablanca-Settat</field>
+        <field name="sequence">60</field>
+    </record>
+    <record id="agency_region_07" model="agency.region">
+        <field name="name">Marrakech-Safi</field>
+        <field name="sequence">70</field>
+    </record>
+    <record id="agency_region_08" model="agency.region">
+        <field name="name">Drâa-Tafilalet</field>
+        <field name="sequence">80</field>
+    </record>
+    <record id="agency_region_09" model="agency.region">
+        <field name="name">Souss-Massa</field>
+        <field name="sequence">90</field>
+    </record>
+    <record id="agency_region_10" model="agency.region">
+        <field name="name">Guelmim-Oued Noun</field>
+        <field name="sequence">100</field>
+    </record>
+    <record id="agency_region_11" model="agency.region">
+        <field name="name">Laâyoune-Sakia El Hamra</field>
+        <field name="sequence">110</field>
+    </record>
+    <record id="agency_region_12" model="agency.region">
+        <field name="name">Dakhla-Oued Ed-Dahab</field>
+        <field name="sequence">120</field>
+    </record>
+</odoo>

@@ -1,0 +1,17 @@
+# Secrets
+.env
+config/odoo.conf
+
+# Données (base, fichiers joints, sauvegardes) : jamais dans Git
+db-data/
+web-data/
+backups/
+*.dump
+*.tgz
+
+# Code propriétaire Odoo Enterprise (licence)
+enterprise-addons/
+
+# Python
+__pycache__/
+*.pyc

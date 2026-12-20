@@ -1,0 +1,27 @@
+<odoo noupdate="1">
+    <!-- Pièces demandées au commercial ; modifiables dans CRM > Configuration > Ouverture d'agence. -->
+    <record id="document_type_rc" model="agency.document.type">
+        <field name="sequence">10</field>
+        <field name="name">Registre de Commerce (RC)</field>
+    </record>
+    <record id="document_type_statuts" model="agency.document.type">
+        <field name="sequence">20</field>
+        <field name="name">Statuts de la société</field>
+    </record>
+    <record id="document_type_cin" model="agency.document.type">
+        <field name="sequence">30</field>
+        <field name="name">Copie CIN / Passeport du Gérant</field>
+    </record>
+    <record id="document_type_bail" model="agency.document.type">
+        <field name="sequence">40</field>
+        <field name="name">Contrat de bail commercial ou Titre de propriété</field>
+    </record>
+    <record id="document_type_plan" model="agency.document.type">
+        <field name="sequence">50</field>
+        <field name="name">Plan d'aménagement du local</field>
+    </record>
+    <record id="document_type_rib" model="agency.document.type">
+        <field name="sequence">60</field>
+        <field name="name">Attestation bancaire (RIB)</field>
+    </record>
+</odoo>

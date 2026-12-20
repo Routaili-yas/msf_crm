@@ -1,0 +1,36 @@
+<odoo noupdate="1">
+    <record id="document_template_contract" model="agency.document.template">
+        <field name="name">Modèle de contrat</field>
+        <field name="code">contract</field>
+        <field name="body" type="html">
+<div>
+<p style="border:1px solid #c0392b;color:#c0392b;padding:8px;">MODÈLE PROVISOIRE : remplacez ce texte par le contrat validé par votre service juridique
+(CRM &gt; Configuration &gt; Ouverture d'agence &gt; Modèle de contrat).</p>
+<h2 style="text-align:center;">CONTRAT D'AGENT DE PAIEMENT</h2>
+<p style="text-align:center;">Référence dossier : {{reference}}</p>
+<p><strong>Entre les soussignés :</strong></p>
+<p>{{entreprise}}, ci-après dénommée « la Société »,</p>
+<p><strong>Et :</strong></p>
+<p>{{client_nom}}, {{fonction}} de {{societe}}, demeurant {{adresse}}, téléphone {{telephone}}, email {{email}},
+ci-après dénommé « l'Agent ».</p>
+<h4>Article 1 - Objet</h4>
+<p>Le présent contrat a pour objet de définir les conditions dans lesquelles l'Agent exploite une agence
+de paiement au nom et pour le compte de la Société, dans la ville de {{ville}} ({{zone}}, région {{region}}).</p>
+<h4>Article 2 - Accord de principe</h4>
+<p>Le présent contrat fait suite à l'accord de principe donné par le comité de validation le {{date_accord}}.
+Son entrée en vigueur est conditionnée à la fourniture des pièces demandées et à leur validation.</p>
+<h4>Article 3 - Obligations de l'Agent</h4>
+<p>[À compléter]</p>
+<h4>Article 4 - Obligations de la Société</h4>
+<p>[À compléter]</p>
+<h4>Article 5 - Durée et résiliation</h4>
+<p>[À compléter]</p>
+<p>Fait le {{date}}, en trois exemplaires originaux.</p>
+<table style="width:100%;margin-top:40px;"><tr>
+<td style="width:50%;"><strong>Pour la Société</strong><br/>Nom, signature et cachet</td>
+<td style="width:50%;"><strong>L'Agent</strong><br/>{{client_nom}}<br/>Signature précédée de « Lu et approuvé »</td>
+</tr></table>
+</div>
+        </field>
+    </record>
+</odoo>

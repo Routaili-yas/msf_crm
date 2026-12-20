@@ -1,0 +1,57 @@
+<odoo>
+    <record id="view_agency_document_list" model="ir.ui.view">
+        <field name="name">agency.lead.document.list</field>
+        <field name="model">agency.lead.document</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" create="0" delete="0">
+                <field name="name" readonly="1"/>
+                <field name="is_required" string="Obligatoire" readonly="1"/>
+                <field name="document_file" string="Joindre le document" filename="file_name" widget="binary" groups="agency_opening.group_agency_commercial"/>
+                <field name="document_file" string="Document joint" filename="file_name" widget="binary" readonly="1" groups="agency_opening.group_agency_adv,agency_opening.group_agency_direction,!agency_opening.group_agency_commercial"/>
+                <field name="file_name" column_invisible="True"/>
+                <field name="state" string="Statut" readonly="1" decoration-danger="state == 'non_conforme'" decoration-success="state == 'validee'"/>
+                <field name="rejection_reason" string="Motif du rejet" readonly="1"/>
+                <button name="action_open_document_upload" type="object" string="Remplacer le document" groups="agency_opening.group_agency_commercial" invisible="state not in ['non_conforme', 'a_completer']"/>
+                <button name="action_start_control" type="object" string="Contrôler" groups="agency_opening.group_agency_adv" invisible="state not in ['recue', 'a_completer']"/>
+                <button name="action_validate_document" type="object" string="Valider" groups="agency_opening.group_agency_adv" invisible="state not in ['recue', 'en_cours_controle']"/>
+                <button name="action_open_rejection_wizard" type="object" string="Rejeter / demander un complément" groups="agency_opening.group_agency_adv" invisible="state not in ['recue', 'en_cours_controle']"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_agency_document_form" model="ir.ui.view">
+        <field name="name">agency.lead.document.form</field>
+        <field name="model">agency.lead.document</field>
+        <field name="arch" type="xml">
+            <form string="Pièce justificative">
+                <header>
+                    <field name="state" widget="statusbar" readonly="1"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="lead_id" readonly="1"/>
+                        <field name="name" readonly="1"/>
+                        <field name="is_required" readonly="1"/>
+                        <field name="document_file" string="Joindre le document" filename="file_name" widget="binary" groups="agency_opening.group_agency_commercial"/>
+                        <field name="document_file" string="Document joint" filename="file_name" widget="binary" readonly="1" groups="agency_opening.group_agency_adv,agency_opening.group_agency_direction,!agency_opening.group_agency_commercial"/>
+                        <field name="file_name" invisible="1"/>
+                        <field name="rejection_reason" readonly="1"/>
+                    </group>
+                    <notebook>
+                        <page string="Historique des versions">
+                            <field name="history_ids" readonly="1">
+                                <list create="0" edit="0" delete="0">
+                                    <field name="name"/>
+                                    <field name="file_name"/>
+                                    <field name="replaced_on"/>
+                                    <field name="replaced_by"/>
+                                    <field name="document_file" filename="file_name" widget="binary"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

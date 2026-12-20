@@ -1,0 +1,41 @@
+<odoo>
+    <!-- Processus YAFRO : E1 à E8 -->
+    <record id="stage_agency_new" model="crm.stage">
+        <field name="name">Nouveau lead</field>
+        <field name="sequence">1</field>
+    </record>
+    <record id="stage_agency_to_qualify" model="crm.stage">
+        <field name="name">Qualification</field>
+        <field name="sequence">2</field>
+    </record>
+    <record id="stage_agency_qualified" model="crm.stage">
+        <field name="name">Qualifié</field>
+        <field name="sequence">3</field>
+    </record>
+    <record id="stage_agency_non_qualified" model="crm.stage">
+        <field name="name">Non qualifié</field>
+        <field name="sequence">4</field>
+        <field name="fold">True</field>
+    </record>
+    <record id="stage_agency_committee" model="crm.stage">
+        <field name="name">Comité de validation</field>
+        <field name="sequence">5</field>
+    </record>
+    <record id="stage_agency_principle" model="crm.stage">
+        <field name="name">Accord de principe</field>
+        <field name="sequence">6</field>
+    </record>
+    <record id="stage_agency_documents" model="crm.stage">
+        <field name="name">Pièces demandées</field>
+        <field name="sequence">7</field>
+    </record>
+    <record id="stage_agency_adv" model="crm.stage">
+        <field name="name">Contrôle ADV</field>
+        <field name="sequence">8</field>
+    </record>
+    <record id="stage_agency_active" model="crm.stage">
+        <field name="name">Démarrage</field>
+        <field name="sequence">9</field>
+        <field name="is_won">True</field>
+    </record>
+</odoo>

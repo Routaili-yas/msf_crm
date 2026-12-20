@@ -1,0 +1,744 @@
+<odoo noupdate="1">
+    <!-- Découpage territorial du Maroc (2015) : 75 préfectures / provinces = zones,
+         avec leur chef-lieu et principales villes. Modifiable dans CRM > Configuration. -->
+    <record id="agency_zone_tanger_assilah" model="agency.zone">
+        <field name="name">Préfecture de Tanger-Assilah</field>
+        <field name="region_id" ref="agency_region_01"/>
+    </record>
+    <record id="agency_city_tanger" model="agency.city">
+        <field name="name">Tanger</field>
+        <field name="zone_id" ref="agency_zone_tanger_assilah"/>
+    </record>
+    <record id="agency_city_asilah" model="agency.city">
+        <field name="name">Asilah</field>
+        <field name="zone_id" ref="agency_zone_tanger_assilah"/>
+    </record>
+    <record id="agency_zone_m_diq_fnideq" model="agency.zone">
+        <field name="name">Préfecture de M'diq-Fnideq</field>
+        <field name="region_id" ref="agency_region_01"/>
+    </record>
+    <record id="agency_city_m_diq" model="agency.city">
+        <field name="name">M'diq</field>
+        <field name="zone_id" ref="agency_zone_m_diq_fnideq"/>
+    </record>
+    <record id="agency_city_fnideq" model="agency.city">
+        <field name="name">Fnideq</field>
+        <field name="zone_id" ref="agency_zone_m_diq_fnideq"/>
+    </record>
+    <record id="agency_city_martil" model="agency.city">
+        <field name="name">Martil</field>
+        <field name="zone_id" ref="agency_zone_m_diq_fnideq"/>
+    </record>
+    <record id="agency_zone_tetouan" model="agency.zone">
+        <field name="name">Province de Tétouan</field>
+        <field name="region_id" ref="agency_region_01"/>
+    </record>
+    <record id="agency_city_tetouan" model="agency.city">
+        <field name="name">Tétouan</field>
+        <field name="zone_id" ref="agency_zone_tetouan"/>
+    </record>
+    <record id="agency_zone_fahs_anjra" model="agency.zone">
+        <field name="name">Province de Fahs-Anjra</field>
+        <field name="region_id" ref="agency_region_01"/>
+    </record>
+    <record id="agency_city_ksar_sghir" model="agency.city">
+        <field name="name">Ksar Sghir</field>
+        <field name="zone_id" ref="agency_zone_fahs_anjra"/>
+    </record>
+    <record id="agency_zone_larache" model="agency.zone">
+        <field name="name">Province de Larache</field>
+        <field name="region_id" ref="agency_region_01"/>
+    </record>
+    <record id="agency_city_larache" model="agency.city">
+        <field name="name">Larache</field>
+        <field name="zone_id" ref="agency_zone_larache"/>
+    </record>
+    <record id="agency_city_ksar_el_kebir" model="agency.city">
+        <field name="name">Ksar El Kébir</field>
+        <field name="zone_id" ref="agency_zone_larache"/>
+    </record>
+    <record id="agency_zone_al_hoceima" model="agency.zone">
+        <field name="name">Province d'Al Hoceïma</field>
+        <field name="region_id" ref="agency_region_01"/>
+    </record>
+    <record id="agency_city_al_hoceima" model="agency.city">
+        <field name="name">Al Hoceïma</field>
+        <field name="zone_id" ref="agency_zone_al_hoceima"/>
+    </record>
+    <record id="agency_city_imzouren" model="agency.city">
+        <field name="name">Imzouren</field>
+        <field name="zone_id" ref="agency_zone_al_hoceima"/>
+    </record>
+    <record id="agency_zone_chefchaouen" model="agency.zone">
+        <field name="name">Province de Chefchaouen</field>
+        <field name="region_id" ref="agency_region_01"/>
+    </record>
+    <record id="agency_city_chefchaouen" model="agency.city">
+        <field name="name">Chefchaouen</field>
+        <field name="zone_id" ref="agency_zone_chefchaouen"/>
+    </record>
+    <record id="agency_zone_ouezzane" model="agency.zone">
+        <field name="name">Province d'Ouezzane</field>
+        <field name="region_id" ref="agency_region_01"/>
+    </record>
+    <record id="agency_city_ouezzane" model="agency.city">
+        <field name="name">Ouezzane</field>
+        <field name="zone_id" ref="agency_zone_ouezzane"/>
+    </record>
+    <record id="agency_zone_oujda_angad" model="agency.zone">
+        <field name="name">Préfecture d'Oujda-Angad</field>
+        <field name="region_id" ref="agency_region_02"/>
+    </record>
+    <record id="agency_city_oujda" model="agency.city">
+        <field name="name">Oujda</field>
+        <field name="zone_id" ref="agency_zone_oujda_angad"/>
+    </record>
+    <record id="agency_zone_nador" model="agency.zone">
+        <field name="name">Province de Nador</field>
+        <field name="region_id" ref="agency_region_02"/>
+    </record>
+    <record id="agency_city_nador" model="agency.city">
+        <field name="name">Nador</field>
+        <field name="zone_id" ref="agency_zone_nador"/>
+    </record>
+    <record id="agency_city_selouane" model="agency.city">
+        <field name="name">Selouane</field>
+        <field name="zone_id" ref="agency_zone_nador"/>
+    </record>
+    <record id="agency_zone_driouch" model="agency.zone">
+        <field name="name">Province de Driouch</field>
+        <field name="region_id" ref="agency_region_02"/>
+    </record>
+    <record id="agency_city_driouch" model="agency.city">
+        <field name="name">Driouch</field>
+        <field name="zone_id" ref="agency_zone_driouch"/>
+    </record>
+    <record id="agency_zone_jerada" model="agency.zone">
+        <field name="name">Province de Jerada</field>
+        <field name="region_id" ref="agency_region_02"/>
+    </record>
+    <record id="agency_city_jerada" model="agency.city">
+        <field name="name">Jerada</field>
+        <field name="zone_id" ref="agency_zone_jerada"/>
+    </record>
+    <record id="agency_zone_berkane" model="agency.zone">
+        <field name="name">Province de Berkane</field>
+        <field name="region_id" ref="agency_region_02"/>
+    </record>
+    <record id="agency_city_berkane" model="agency.city">
+        <field name="name">Berkane</field>
+        <field name="zone_id" ref="agency_zone_berkane"/>
+    </record>
+    <record id="agency_city_saidia" model="agency.city">
+        <field name="name">Saïdia</field>
+        <field name="zone_id" ref="agency_zone_berkane"/>
+    </record>
+    <record id="agency_city_ahfir" model="agency.city">
+        <field name="name">Ahfir</field>
+        <field name="zone_id" ref="agency_zone_berkane"/>
+    </record>
+    <record id="agency_zone_taourirt" model="agency.zone">
+        <field name="name">Province de Taourirt</field>
+        <field name="region_id" ref="agency_region_02"/>
+    </record>
+    <record id="agency_city_taourirt" model="agency.city">
+        <field name="name">Taourirt</field>
+        <field name="zone_id" ref="agency_zone_taourirt"/>
+    </record>
+    <record id="agency_city_el_aioun_sidi_mellouk" model="agency.city">
+        <field name="name">El Aioun Sidi Mellouk</field>
+        <field name="zone_id" ref="agency_zone_taourirt"/>
+    </record>
+    <record id="agency_zone_guercif" model="agency.zone">
+        <field name="name">Province de Guercif</field>
+        <field name="region_id" ref="agency_region_02"/>
+    </record>
+    <record id="agency_city_guercif" model="agency.city">
+        <field name="name">Guercif</field>
+        <field name="zone_id" ref="agency_zone_guercif"/>
+    </record>
+    <record id="agency_zone_figuig" model="agency.zone">
+        <field name="name">Province de Figuig</field>
+        <field name="region_id" ref="agency_region_02"/>
+    </record>
+    <record id="agency_city_bouarfa" model="agency.city">
+        <field name="name">Bouarfa</field>
+        <field name="zone_id" ref="agency_zone_figuig"/>
+    </record>
+    <record id="agency_city_figuig" model="agency.city">
+        <field name="name">Figuig</field>
+        <field name="zone_id" ref="agency_zone_figuig"/>
+    </record>
+    <record id="agency_zone_fes" model="agency.zone">
+        <field name="name">Préfecture de Fès</field>
+        <field name="region_id" ref="agency_region_03"/>
+    </record>
+    <record id="agency_city_fes" model="agency.city">
+        <field name="name">Fès</field>
+        <field name="zone_id" ref="agency_zone_fes"/>
+    </record>
+    <record id="agency_zone_meknes" model="agency.zone">
+        <field name="name">Préfecture de Meknès</field>
+        <field name="region_id" ref="agency_region_03"/>
+    </record>
+    <record id="agency_city_meknes" model="agency.city">
+        <field name="name">Meknès</field>
+        <field name="zone_id" ref="agency_zone_meknes"/>
+    </record>
+    <record id="agency_zone_el_hajeb" model="agency.zone">
+        <field name="name">Province d'El Hajeb</field>
+        <field name="region_id" ref="agency_region_03"/>
+    </record>
+    <record id="agency_city_el_hajeb" model="agency.city">
+        <field name="name">El Hajeb</field>
+        <field name="zone_id" ref="agency_zone_el_hajeb"/>
+    </record>
+    <record id="agency_zone_ifrane" model="agency.zone">
+        <field name="name">Province d'Ifrane</field>
+        <field name="region_id" ref="agency_region_03"/>
+    </record>
+    <record id="agency_city_ifrane" model="agency.city">
+        <field name="name">Ifrane</field>
+        <field name="zone_id" ref="agency_zone_ifrane"/>
+    </record>
+    <record id="agency_city_azrou" model="agency.city">
+        <field name="name">Azrou</field>
+        <field name="zone_id" ref="agency_zone_ifrane"/>
+    </record>
+    <record id="agency_zone_moulay_yacoub" model="agency.zone">
+        <field name="name">Province de Moulay Yacoub</field>
+        <field name="region_id" ref="agency_region_03"/>
+    </record>
+    <record id="agency_city_moulay_yacoub" model="agency.city">
+        <field name="name">Moulay Yacoub</field>
+        <field name="zone_id" ref="agency_zone_moulay_yacoub"/>
+    </record>
+    <record id="agency_zone_sefrou" model="agency.zone">
+        <field name="name">Province de Sefrou</field>
+        <field name="region_id" ref="agency_region_03"/>
+    </record>
+    <record id="agency_city_sefrou" model="agency.city">
+        <field name="name">Sefrou</field>
+        <field name="zone_id" ref="agency_zone_sefrou"/>
+    </record>
+    <record id="agency_zone_boulemane" model="agency.zone">
+        <field name="name">Province de Boulemane</field>
+        <field name="region_id" ref="agency_region_03"/>
+    </record>
+    <record id="agency_city_boulemane" model="agency.city">
+        <field name="name">Boulemane</field>
+        <field name="zone_id" ref="agency_zone_boulemane"/>
+    </record>
+    <record id="agency_city_missour" model="agency.city">
+        <field name="name">Missour</field>
+        <field name="zone_id" ref="agency_zone_boulemane"/>
+    </record>
+    <record id="agency_city_outat_el_haj" model="agency.city">
+        <field name="name">Outat El Haj</field>
+        <field name="zone_id" ref="agency_zone_boulemane"/>
+    </record>
+    <record id="agency_zone_taounate" model="agency.zone">
+        <field name="name">Province de Taounate</field>
+        <field name="region_id" ref="agency_region_03"/>
+    </record>
+    <record id="agency_city_taounate" model="agency.city">
+        <field name="name">Taounate</field>
+        <field name="zone_id" ref="agency_zone_taounate"/>
+    </record>
+    <record id="agency_zone_taza" model="agency.zone">
+        <field name="name">Province de Taza</field>
+        <field name="region_id" ref="agency_region_03"/>
+    </record>
+    <record id="agency_city_taza" model="agency.city">
+        <field name="name">Taza</field>
+        <field name="zone_id" ref="agency_zone_taza"/>
+    </record>
+    <record id="agency_zone_rabat" model="agency.zone">
+        <field name="name">Préfecture de Rabat</field>
+        <field name="region_id" ref="agency_region_04"/>
+    </record>
+    <record id="agency_city_rabat" model="agency.city">
+        <field name="name">Rabat</field>
+        <field name="zone_id" ref="agency_zone_rabat"/>
+    </record>
+    <record id="agency_zone_sale" model="agency.zone">
+        <field name="name">Préfecture de Salé</field>
+        <field name="region_id" ref="agency_region_04"/>
+    </record>
+    <record id="agency_city_sale" model="agency.city">
+        <field name="name">Salé</field>
+        <field name="zone_id" ref="agency_zone_sale"/>
+    </record>
+    <record id="agency_zone_skhirate_temara" model="agency.zone">
+        <field name="name">Préfecture de Skhirate-Témara</field>
+        <field name="region_id" ref="agency_region_04"/>
+    </record>
+    <record id="agency_city_temara" model="agency.city">
+        <field name="name">Témara</field>
+        <field name="zone_id" ref="agency_zone_skhirate_temara"/>
+    </record>
+    <record id="agency_city_skhirate" model="agency.city">
+        <field name="name">Skhirate</field>
+        <field name="zone_id" ref="agency_zone_skhirate_temara"/>
+    </record>
+    <record id="agency_zone_kenitra" model="agency.zone">
+        <field name="name">Province de Kénitra</field>
+        <field name="region_id" ref="agency_region_04"/>
+    </record>
+    <record id="agency_city_kenitra" model="agency.city">
+        <field name="name">Kénitra</field>
+        <field name="zone_id" ref="agency_zone_kenitra"/>
+    </record>
+    <record id="agency_city_mehdia" model="agency.city">
+        <field name="name">Mehdia</field>
+        <field name="zone_id" ref="agency_zone_kenitra"/>
+    </record>
+    <record id="agency_zone_khemisset" model="agency.zone">
+        <field name="name">Province de Khémisset</field>
+        <field name="region_id" ref="agency_region_04"/>
+    </record>
+    <record id="agency_city_khemisset" model="agency.city">
+        <field name="name">Khémisset</field>
+        <field name="zone_id" ref="agency_zone_khemisset"/>
+    </record>
+    <record id="agency_city_tiflet" model="agency.city">
+        <field name="name">Tiflet</field>
+        <field name="zone_id" ref="agency_zone_khemisset"/>
+    </record>
+    <record id="agency_zone_sidi_kacem" model="agency.zone">
+        <field name="name">Province de Sidi Kacem</field>
+        <field name="region_id" ref="agency_region_04"/>
+    </record>
+    <record id="agency_city_sidi_kacem" model="agency.city">
+        <field name="name">Sidi Kacem</field>
+        <field name="zone_id" ref="agency_zone_sidi_kacem"/>
+    </record>
+    <record id="agency_zone_sidi_slimane" model="agency.zone">
+        <field name="name">Province de Sidi Slimane</field>
+        <field name="region_id" ref="agency_region_04"/>
+    </record>
+    <record id="agency_city_sidi_slimane" model="agency.city">
+        <field name="name">Sidi Slimane</field>
+        <field name="zone_id" ref="agency_zone_sidi_slimane"/>
+    </record>
+    <record id="agency_zone_beni_mellal" model="agency.zone">
+        <field name="name">Province de Béni Mellal</field>
+        <field name="region_id" ref="agency_region_05"/>
+    </record>
+    <record id="agency_city_beni_mellal" model="agency.city">
+        <field name="name">Béni Mellal</field>
+        <field name="zone_id" ref="agency_zone_beni_mellal"/>
+    </record>
+    <record id="agency_city_kasba_tadla" model="agency.city">
+        <field name="name">Kasba Tadla</field>
+        <field name="zone_id" ref="agency_zone_beni_mellal"/>
+    </record>
+    <record id="agency_zone_azilal" model="agency.zone">
+        <field name="name">Province d'Azilal</field>
+        <field name="region_id" ref="agency_region_05"/>
+    </record>
+    <record id="agency_city_azilal" model="agency.city">
+        <field name="name">Azilal</field>
+        <field name="zone_id" ref="agency_zone_azilal"/>
+    </record>
+    <record id="agency_city_demnate" model="agency.city">
+        <field name="name">Demnate</field>
+        <field name="zone_id" ref="agency_zone_azilal"/>
+    </record>
+    <record id="agency_zone_fquih_ben_salah" model="agency.zone">
+        <field name="name">Province de Fquih Ben Salah</field>
+        <field name="region_id" ref="agency_region_05"/>
+    </record>
+    <record id="agency_city_fquih_ben_salah" model="agency.city">
+        <field name="name">Fquih Ben Salah</field>
+        <field name="zone_id" ref="agency_zone_fquih_ben_salah"/>
+    </record>
+    <record id="agency_city_souk_sebt_oulad_nemma" model="agency.city">
+        <field name="name">Souk Sebt Oulad Nemma</field>
+        <field name="zone_id" ref="agency_zone_fquih_ben_salah"/>
+    </record>
+    <record id="agency_zone_khenifra" model="agency.zone">
+        <field name="name">Province de Khénifra</field>
+        <field name="region_id" ref="agency_region_05"/>
+    </record>
+    <record id="agency_city_khenifra" model="agency.city">
+        <field name="name">Khénifra</field>
+        <field name="zone_id" ref="agency_zone_khenifra"/>
+    </record>
+    <record id="agency_city_m_rirt" model="agency.city">
+        <field name="name">M'rirt</field>
+        <field name="zone_id" ref="agency_zone_khenifra"/>
+    </record>
+    <record id="agency_zone_khouribga" model="agency.zone">
+        <field name="name">Province de Khouribga</field>
+        <field name="region_id" ref="agency_region_05"/>
+    </record>
+    <record id="agency_city_khouribga" model="agency.city">
+        <field name="name">Khouribga</field>
+        <field name="zone_id" ref="agency_zone_khouribga"/>
+    </record>
+    <record id="agency_city_oued_zem" model="agency.city">
+        <field name="name">Oued Zem</field>
+        <field name="zone_id" ref="agency_zone_khouribga"/>
+    </record>
+    <record id="agency_city_boujniba" model="agency.city">
+        <field name="name">Boujniba</field>
+        <field name="zone_id" ref="agency_zone_khouribga"/>
+    </record>
+    <record id="agency_zone_casablanca" model="agency.zone">
+        <field name="name">Préfecture de Casablanca</field>
+        <field name="region_id" ref="agency_region_06"/>
+    </record>
+    <record id="agency_city_casablanca" model="agency.city">
+        <field name="name">Casablanca</field>
+        <field name="zone_id" ref="agency_zone_casablanca"/>
+    </record>
+    <record id="agency_zone_mohammedia" model="agency.zone">
+        <field name="name">Préfecture de Mohammédia</field>
+        <field name="region_id" ref="agency_region_06"/>
+    </record>
+    <record id="agency_city_mohammedia" model="agency.city">
+        <field name="name">Mohammédia</field>
+        <field name="zone_id" ref="agency_zone_mohammedia"/>
+    </record>
+    <record id="agency_zone_el_jadida" model="agency.zone">
+        <field name="name">Province d'El Jadida</field>
+        <field name="region_id" ref="agency_region_06"/>
+    </record>
+    <record id="agency_city_el_jadida" model="agency.city">
+        <field name="name">El Jadida</field>
+        <field name="zone_id" ref="agency_zone_el_jadida"/>
+    </record>
+    <record id="agency_city_azemmour" model="agency.city">
+        <field name="name">Azemmour</field>
+        <field name="zone_id" ref="agency_zone_el_jadida"/>
+    </record>
+    <record id="agency_zone_nouaceur" model="agency.zone">
+        <field name="name">Province de Nouaceur</field>
+        <field name="region_id" ref="agency_region_06"/>
+    </record>
+    <record id="agency_city_nouaceur" model="agency.city">
+        <field name="name">Nouaceur</field>
+        <field name="zone_id" ref="agency_zone_nouaceur"/>
+    </record>
+    <record id="agency_city_dar_bouazza" model="agency.city">
+        <field name="name">Dar Bouazza</field>
+        <field name="zone_id" ref="agency_zone_nouaceur"/>
+    </record>
+    <record id="agency_zone_mediouna" model="agency.zone">
+        <field name="name">Province de Médiouna</field>
+        <field name="region_id" ref="agency_region_06"/>
+    </record>
+    <record id="agency_city_mediouna" model="agency.city">
+        <field name="name">Médiouna</field>
+        <field name="zone_id" ref="agency_zone_mediouna"/>
+    </record>
+    <record id="agency_zone_benslimane" model="agency.zone">
+        <field name="name">Province de Benslimane</field>
+        <field name="region_id" ref="agency_region_06"/>
+    </record>
+    <record id="agency_city_benslimane" model="agency.city">
+        <field name="name">Benslimane</field>
+        <field name="zone_id" ref="agency_zone_benslimane"/>
+    </record>
+    <record id="agency_city_bouznika" model="agency.city">
+        <field name="name">Bouznika</field>
+        <field name="zone_id" ref="agency_zone_benslimane"/>
+    </record>
+    <record id="agency_zone_berrechid" model="agency.zone">
+        <field name="name">Province de Berrechid</field>
+        <field name="region_id" ref="agency_region_06"/>
+    </record>
+    <record id="agency_city_berrechid" model="agency.city">
+        <field name="name">Berrechid</field>
+        <field name="zone_id" ref="agency_zone_berrechid"/>
+    </record>
+    <record id="agency_city_had_soualem" model="agency.city">
+        <field name="name">Had Soualem</field>
+        <field name="zone_id" ref="agency_zone_berrechid"/>
+    </record>
+    <record id="agency_zone_settat" model="agency.zone">
+        <field name="name">Province de Settat</field>
+        <field name="region_id" ref="agency_region_06"/>
+    </record>
+    <record id="agency_city_settat" model="agency.city">
+        <field name="name">Settat</field>
+        <field name="zone_id" ref="agency_zone_settat"/>
+    </record>
+    <record id="agency_city_ben_ahmed" model="agency.city">
+        <field name="name">Ben Ahmed</field>
+        <field name="zone_id" ref="agency_zone_settat"/>
+    </record>
+    <record id="agency_zone_sidi_bennour" model="agency.zone">
+        <field name="name">Province de Sidi Bennour</field>
+        <field name="region_id" ref="agency_region_06"/>
+    </record>
+    <record id="agency_city_sidi_bennour" model="agency.city">
+        <field name="name">Sidi Bennour</field>
+        <field name="zone_id" ref="agency_zone_sidi_bennour"/>
+    </record>
+    <record id="agency_zone_marrakech" model="agency.zone">
+        <field name="name">Préfecture de Marrakech</field>
+        <field name="region_id" ref="agency_region_07"/>
+    </record>
+    <record id="agency_city_marrakech" model="agency.city">
+        <field name="name">Marrakech</field>
+        <field name="zone_id" ref="agency_zone_marrakech"/>
+    </record>
+    <record id="agency_zone_chichaoua" model="agency.zone">
+        <field name="name">Province de Chichaoua</field>
+        <field name="region_id" ref="agency_region_07"/>
+    </record>
+    <record id="agency_city_chichaoua" model="agency.city">
+        <field name="name">Chichaoua</field>
+        <field name="zone_id" ref="agency_zone_chichaoua"/>
+    </record>
+    <record id="agency_zone_al_haouz" model="agency.zone">
+        <field name="name">Province d'Al Haouz</field>
+        <field name="region_id" ref="agency_region_07"/>
+    </record>
+    <record id="agency_city_tahannaout" model="agency.city">
+        <field name="name">Tahannaout</field>
+        <field name="zone_id" ref="agency_zone_al_haouz"/>
+    </record>
+    <record id="agency_city_amizmiz" model="agency.city">
+        <field name="name">Amizmiz</field>
+        <field name="zone_id" ref="agency_zone_al_haouz"/>
+    </record>
+    <record id="agency_zone_el_kelaa_des_sraghna" model="agency.zone">
+        <field name="name">Province d'El Kelâa des Sraghna</field>
+        <field name="region_id" ref="agency_region_07"/>
+    </record>
+    <record id="agency_city_el_kelaa_des_sraghna" model="agency.city">
+        <field name="name">El Kelâa des Sraghna</field>
+        <field name="zone_id" ref="agency_zone_el_kelaa_des_sraghna"/>
+    </record>
+    <record id="agency_zone_essaouira" model="agency.zone">
+        <field name="name">Province d'Essaouira</field>
+        <field name="region_id" ref="agency_region_07"/>
+    </record>
+    <record id="agency_city_essaouira" model="agency.city">
+        <field name="name">Essaouira</field>
+        <field name="zone_id" ref="agency_zone_essaouira"/>
+    </record>
+    <record id="agency_zone_rehamna" model="agency.zone">
+        <field name="name">Province de Rehamna</field>
+        <field name="region_id" ref="agency_region_07"/>
+    </record>
+    <record id="agency_city_ben_guerir" model="agency.city">
+        <field name="name">Ben Guerir</field>
+        <field name="zone_id" ref="agency_zone_rehamna"/>
+    </record>
+    <record id="agency_zone_safi" model="agency.zone">
+        <field name="name">Province de Safi</field>
+        <field name="region_id" ref="agency_region_07"/>
+    </record>
+    <record id="agency_city_safi" model="agency.city">
+        <field name="name">Safi</field>
+        <field name="zone_id" ref="agency_zone_safi"/>
+    </record>
+    <record id="agency_zone_youssoufia" model="agency.zone">
+        <field name="name">Province de Youssoufia</field>
+        <field name="region_id" ref="agency_region_07"/>
+    </record>
+    <record id="agency_city_youssoufia" model="agency.city">
+        <field name="name">Youssoufia</field>
+        <field name="zone_id" ref="agency_zone_youssoufia"/>
+    </record>
+    <record id="agency_zone_errachidia" model="agency.zone">
+        <field name="name">Province d'Errachidia</field>
+        <field name="region_id" ref="agency_region_08"/>
+    </record>
+    <record id="agency_city_errachidia" model="agency.city">
+        <field name="name">Errachidia</field>
+        <field name="zone_id" ref="agency_zone_errachidia"/>
+    </record>
+    <record id="agency_city_erfoud" model="agency.city">
+        <field name="name">Erfoud</field>
+        <field name="zone_id" ref="agency_zone_errachidia"/>
+    </record>
+    <record id="agency_city_rissani" model="agency.city">
+        <field name="name">Rissani</field>
+        <field name="zone_id" ref="agency_zone_errachidia"/>
+    </record>
+    <record id="agency_zone_ouarzazate" model="agency.zone">
+        <field name="name">Province d'Ouarzazate</field>
+        <field name="region_id" ref="agency_region_08"/>
+    </record>
+    <record id="agency_city_ouarzazate" model="agency.city">
+        <field name="name">Ouarzazate</field>
+        <field name="zone_id" ref="agency_zone_ouarzazate"/>
+    </record>
+    <record id="agency_zone_midelt" model="agency.zone">
+        <field name="name">Province de Midelt</field>
+        <field name="region_id" ref="agency_region_08"/>
+    </record>
+    <record id="agency_city_midelt" model="agency.city">
+        <field name="name">Midelt</field>
+        <field name="zone_id" ref="agency_zone_midelt"/>
+    </record>
+    <record id="agency_zone_tinghir" model="agency.zone">
+        <field name="name">Province de Tinghir</field>
+        <field name="region_id" ref="agency_region_08"/>
+    </record>
+    <record id="agency_city_tinghir" model="agency.city">
+        <field name="name">Tinghir</field>
+        <field name="zone_id" ref="agency_zone_tinghir"/>
+    </record>
+    <record id="agency_city_kelaat_m_gouna" model="agency.city">
+        <field name="name">Kelaat M'Gouna</field>
+        <field name="zone_id" ref="agency_zone_tinghir"/>
+    </record>
+    <record id="agency_zone_zagora" model="agency.zone">
+        <field name="name">Province de Zagora</field>
+        <field name="region_id" ref="agency_region_08"/>
+    </record>
+    <record id="agency_city_zagora" model="agency.city">
+        <field name="name">Zagora</field>
+        <field name="zone_id" ref="agency_zone_zagora"/>
+    </record>
+    <record id="agency_zone_agadir_ida_outanane" model="agency.zone">
+        <field name="name">Préfecture d'Agadir Ida-Outanane</field>
+        <field name="region_id" ref="agency_region_09"/>
+    </record>
+    <record id="agency_city_agadir" model="agency.city">
+        <field name="name">Agadir</field>
+        <field name="zone_id" ref="agency_zone_agadir_ida_outanane"/>
+    </record>
+    <record id="agency_zone_inezgane_ait_melloul" model="agency.zone">
+        <field name="name">Préfecture d'Inezgane-Aït Melloul</field>
+        <field name="region_id" ref="agency_region_09"/>
+    </record>
+    <record id="agency_city_inezgane" model="agency.city">
+        <field name="name">Inezgane</field>
+        <field name="zone_id" ref="agency_zone_inezgane_ait_melloul"/>
+    </record>
+    <record id="agency_city_ait_melloul" model="agency.city">
+        <field name="name">Aït Melloul</field>
+        <field name="zone_id" ref="agency_zone_inezgane_ait_melloul"/>
+    </record>
+    <record id="agency_city_dcheira" model="agency.city">
+        <field name="name">Dcheira</field>
+        <field name="zone_id" ref="agency_zone_inezgane_ait_melloul"/>
+    </record>
+    <record id="agency_zone_chtouka_ait_baha" model="agency.zone">
+        <field name="name">Province de Chtouka-Aït Baha</field>
+        <field name="region_id" ref="agency_region_09"/>
+    </record>
+    <record id="agency_city_biougra" model="agency.city">
+        <field name="name">Biougra</field>
+        <field name="zone_id" ref="agency_zone_chtouka_ait_baha"/>
+    </record>
+    <record id="agency_city_ait_baha" model="agency.city">
+        <field name="name">Aït Baha</field>
+        <field name="zone_id" ref="agency_zone_chtouka_ait_baha"/>
+    </record>
+    <record id="agency_zone_taroudant" model="agency.zone">
+        <field name="name">Province de Taroudant</field>
+        <field name="region_id" ref="agency_region_09"/>
+    </record>
+    <record id="agency_city_taroudant" model="agency.city">
+        <field name="name">Taroudant</field>
+        <field name="zone_id" ref="agency_zone_taroudant"/>
+    </record>
+    <record id="agency_city_oulad_teima" model="agency.city">
+        <field name="name">Oulad Teima</field>
+        <field name="zone_id" ref="agency_zone_taroudant"/>
+    </record>
+    <record id="agency_zone_tiznit" model="agency.zone">
+        <field name="name">Province de Tiznit</field>
+        <field name="region_id" ref="agency_region_09"/>
+    </record>
+    <record id="agency_city_tiznit" model="agency.city">
+        <field name="name">Tiznit</field>
+        <field name="zone_id" ref="agency_zone_tiznit"/>
+    </record>
+    <record id="agency_zone_tata" model="agency.zone">
+        <field name="name">Province de Tata</field>
+        <field name="region_id" ref="agency_region_09"/>
+    </record>
+    <record id="agency_city_tata" model="agency.city">
+        <field name="name">Tata</field>
+        <field name="zone_id" ref="agency_zone_tata"/>
+    </record>
+    <record id="agency_zone_guelmim" model="agency.zone">
+        <field name="name">Province de Guelmim</field>
+        <field name="region_id" ref="agency_region_10"/>
+    </record>
+    <record id="agency_city_guelmim" model="agency.city">
+        <field name="name">Guelmim</field>
+        <field name="zone_id" ref="agency_zone_guelmim"/>
+    </record>
+    <record id="agency_zone_assa_zag" model="agency.zone">
+        <field name="name">Province d'Assa-Zag</field>
+        <field name="region_id" ref="agency_region_10"/>
+    </record>
+    <record id="agency_city_assa" model="agency.city">
+        <field name="name">Assa</field>
+        <field name="zone_id" ref="agency_zone_assa_zag"/>
+    </record>
+    <record id="agency_zone_tan_tan" model="agency.zone">
+        <field name="name">Province de Tan-Tan</field>
+        <field name="region_id" ref="agency_region_10"/>
+    </record>
+    <record id="agency_city_tan_tan" model="agency.city">
+        <field name="name">Tan-Tan</field>
+        <field name="zone_id" ref="agency_zone_tan_tan"/>
+    </record>
+    <record id="agency_zone_sidi_ifni" model="agency.zone">
+        <field name="name">Province de Sidi Ifni</field>
+        <field name="region_id" ref="agency_region_10"/>
+    </record>
+    <record id="agency_city_sidi_ifni" model="agency.city">
+        <field name="name">Sidi Ifni</field>
+        <field name="zone_id" ref="agency_zone_sidi_ifni"/>
+    </record>
+    <record id="agency_zone_laayoune" model="agency.zone">
+        <field name="name">Province de Laâyoune</field>
+        <field name="region_id" ref="agency_region_11"/>
+    </record>
+    <record id="agency_city_laayoune" model="agency.city">
+        <field name="name">Laâyoune</field>
+        <field name="zone_id" ref="agency_zone_laayoune"/>
+    </record>
+    <record id="agency_zone_boujdour" model="agency.zone">
+        <field name="name">Province de Boujdour</field>
+        <field name="region_id" ref="agency_region_11"/>
+    </record>
+    <record id="agency_city_boujdour" model="agency.city">
+        <field name="name">Boujdour</field>
+        <field name="zone_id" ref="agency_zone_boujdour"/>
+    </record>
+    <record id="agency_zone_tarfaya" model="agency.zone">
+        <field name="name">Province de Tarfaya</field>
+        <field name="region_id" ref="agency_region_11"/>
+    </record>
+    <record id="agency_city_tarfaya" model="agency.city">
+        <field name="name">Tarfaya</field>
+        <field name="zone_id" ref="agency_zone_tarfaya"/>
+    </record>
+    <record id="agency_zone_es_semara" model="agency.zone">
+        <field name="name">Province d'Es-Semara</field>
+        <field name="region_id" ref="agency_region_11"/>
+    </record>
+    <record id="agency_city_smara" model="agency.city">
+        <field name="name">Smara</field>
+        <field name="zone_id" ref="agency_zone_es_semara"/>
+    </record>
+    <record id="agency_zone_oued_ed_dahab" model="agency.zone">
+        <field name="name">Province d'Oued Ed-Dahab</field>
+        <field name="region_id" ref="agency_region_12"/>
+    </record>
+    <record id="agency_city_dakhla" model="agency.city">
+        <field name="name">Dakhla</field>
+        <field name="zone_id" ref="agency_zone_oued_ed_dahab"/>
+    </record>
+    <record id="agency_zone_aousserd" model="agency.zone">
+        <field name="name">Province d'Aousserd</field>
+        <field name="region_id" ref="agency_region_12"/>
+    </record>
+    <record id="agency_city_aousserd" model="agency.city">
+        <field name="name">Aousserd</field>
+        <field name="zone_id" ref="agency_zone_aousserd"/>
+    </record>
+</odoo>

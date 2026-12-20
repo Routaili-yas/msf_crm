@@ -1,0 +1,21 @@
+<odoo>
+    <record id="view_agency_document_reject_wizard_form" model="ir.ui.view">
+        <field name="name">agency.document.reject.wizard.form</field>
+        <field name="model">agency.document.reject.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Rejeter la pièce / demander un complément">
+                <group>
+                    <field name="lead_id" readonly="1"/>
+                    <field name="document_id" options="{'no_create': True}"/>
+                    <field name="reason"
+                           string="Motif du rejet (obligatoire)"
+                           placeholder="Indiquez précisément le motif du rejet ou le complément attendu..."/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Confirmer le rejet et notifier le Commercial" class="btn-primary"/>
+                    <button string="Annuler" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>
