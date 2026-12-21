@@ -47,7 +47,8 @@ warn() { printf '\033[1;33m !!\033[0m %s\n' "$*" >&2; }
 die()  { printf '\033[1;31mERREUR\033[0m %s\n' "$*" >&2; exit 1; }
 trap 'die "échec à la ligne $LINENO : $BASH_COMMAND"' ERR
 
-usage() { sed -n '2,25p' "$0" | sed 's/^# \{0,1\}//'; exit "${1:-0}"; }
+# Affiche le bloc de commentaires d'en-tête (s'arrête à la première ligne de code)
+usage() { awk 'NR==1{next} /^#/{sub(/^# ?/,""); print; next} {exit}' "$0"; exit "${1:-0}"; }
 
 parse_args() {
     while [[ $# -gt 0 ]]; do
