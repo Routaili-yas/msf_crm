@@ -31,6 +31,13 @@ Le script installe Docker, PostgreSQL 16 et Odoo 19, déploie les modules, confi
 (Let's Encrypt), le pare-feu (22, 80, 443), la supervision (Uptime Kuma) et la sauvegarde quotidienne.
 Les identifiants générés sont dans `/opt/msf_crm/IDENTIFIANTS.txt` (lisible par root uniquement).
 
+Sans nom de domaine, HTTPS directement sur l'adresse IP (certificat auto-signé : le navigateur
+affiche une alerte à accepter une fois) :
+
+```bash
+sudo bash install_crm.sh install --ip 203.0.113.10
+```
+
 Reprise des données d'un serveur existant (sauvegardes produites par `backup.sh`) :
 
 ```bash

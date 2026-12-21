@@ -5,6 +5,9 @@
 #  Installation complète (serveur neuf, Ubuntu 22.04 / 24.04, en root) :
 #     sudo bash install_crm.sh install --domain crm.exemple.ma --email admin@exemple.ma
 #
+#  Sans nom de domaine, HTTPS sur l'adresse IP (certificat auto-signé) :
+#     sudo bash install_crm.sh install --ip 203.0.113.10
+#
 #  Reprise des données d'un serveur existant :
 #     sudo bash install_crm.sh install --domain crm.exemple.ma --email admin@exemple.ma \
 #          --restore-db crm.dump --restore-files filestore.tgz
@@ -26,6 +29,7 @@ INSTALL_DIR="/opt/msf_crm"
 REPO_URL="https://github.com/Routaili-yas/msf_crm.git"
 BRANCH="main"
 DOMAIN=""
+PUBLIC_IP=""
 EMAIL=""
 DB_NAME="crm"
 HTTP_PORT="8069"
@@ -55,6 +59,7 @@ parse_args() {
         case "$1" in
             --domain) DOMAIN="$2"; shift 2 ;;
             --email) EMAIL="$2"; shift 2 ;;
+            --ip) PUBLIC_IP="$2"; shift 2 ;;
             --dir) INSTALL_DIR="$2"; shift 2 ;;
             --repo) REPO_URL="$2"; shift 2 ;;
             --branch) BRANCH="$2"; shift 2 ;;
@@ -179,7 +184,7 @@ dbfilter = ^$DB_NAME\$
 list_db = False
 addons_path = /usr/lib/python3/dist-packages/odoo/addons,/mnt/extra-addons
 data_dir = /var/lib/odoo
-proxy_mode = $([[ $WITH_HTTPS -eq 1 || -n "$DOMAIN" ]] && echo True || echo False)
+proxy_mode = $([[ $WITH_HTTPS -eq 1 || -n "$DOMAIN" || -n "$PUBLIC_IP" ]] && echo True || echo False)
 workers = $workers
 max_cron_threads = 1
 gevent_port = 8072
@@ -331,6 +336,7 @@ configure_odoo() {
     local base_url
     if [[ -n "$DOMAIN" && $WITH_HTTPS -eq 1 ]]; then base_url="https://$DOMAIN"
     elif [[ -n "$DOMAIN" ]]; then base_url="http://$DOMAIN"
+    elif [[ -n "$PUBLIC_IP" && $WITH_SYSTEM -eq 1 ]]; then base_url="https://$PUBLIC_IP"
     else base_url="http://127.0.0.1:$HTTP_PORT"; fi
     odoo_shell <<EOF
 ICP = env['ir.config_parameter'].sudo()
@@ -357,7 +363,9 @@ start_stack() {
 
 # ------------------------------------------------------------ 5. nginx + TLS
 configure_nginx() {
-    [[ $WITH_SYSTEM -eq 1 && -n "$DOMAIN" ]] || { warn "nginx non configuré (pas de domaine ou --skip-system)"; return; }
+    [[ $WITH_SYSTEM -eq 1 ]] || { warn "nginx non configuré (--skip-system)"; return; }
+    if [[ -z "$DOMAIN" && -n "$PUBLIC_IP" ]]; then configure_nginx_ip; return; fi
+    [[ -n "$DOMAIN" ]] || { warn "nginx non configuré (ni domaine ni IP)"; return; }
     log "nginx pour $DOMAIN"
     cat > /etc/nginx/conf.d/msf_crm_limits.conf <<'EOF'
 limit_req_zone $binary_remote_addr zone=msf_forms:10m rate=10r/m;
@@ -422,6 +430,88 @@ EOF
     fi
 }
 
+# HTTPS sur l'adresse IP, sans nom de domaine : certificat auto-signé (10 ans)
+configure_nginx_ip() {
+    log "nginx en HTTPS sur l'adresse IP $PUBLIC_IP (certificat auto-signé)"
+    mkdir -p /etc/nginx/ssl; chmod 700 /etc/nginx/ssl
+    if [[ ! -f /etc/nginx/ssl/msf_crm.crt ]]; then
+        openssl req -x509 -nodes -newkey rsa:2048 -sha256 -days 3650 \
+            -keyout /etc/nginx/ssl/msf_crm.key -out /etc/nginx/ssl/msf_crm.crt \
+            -subj "/CN=$PUBLIC_IP/O=CRM MSF" -addext "subjectAltName=IP:$PUBLIC_IP" >/dev/null 2>&1
+        chmod 600 /etc/nginx/ssl/msf_crm.key
+    fi
+    cat > /etc/nginx/conf.d/msf_crm_limits.conf <<'NGINX_LIMITS'
+limit_req_zone $binary_remote_addr zone=msf_forms:10m rate=10r/m;
+map $http_upgrade $connection_upgrade { default upgrade; '' close; }
+NGINX_LIMITS
+    cat > /etc/nginx/sites-available/msf_crm <<NGINX_SITE
+upstream msf_odoo     { server 127.0.0.1:$HTTP_PORT; }
+upstream msf_odoo_bus { server 127.0.0.1:$BUS_PORT; }
+
+# Tout le trafic HTTP est redirigé vers HTTPS
+server {
+    listen 80 default_server;
+    listen [::]:80 default_server;
+    server_name _;
+    return 301 https://\$host\$request_uri;
+}
+
+server {
+    listen 443 ssl default_server;
+    listen [::]:443 ssl default_server;
+    http2 on;
+    server_name $PUBLIC_IP _;
+
+    ssl_certificate     /etc/nginx/ssl/msf_crm.crt;
+    ssl_certificate_key /etc/nginx/ssl/msf_crm.key;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_prefer_server_ciphers off;
+    ssl_session_cache shared:MSFSSL:10m;
+    ssl_session_timeout 1d;
+
+    client_max_body_size 64m;
+    proxy_read_timeout 720s;
+    proxy_send_timeout 720s;
+    proxy_set_header Host \$host;
+    proxy_set_header X-Real-IP \$remote_addr;
+    proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto https;
+    proxy_set_header X-Forwarded-Host \$host;
+
+    add_header Strict-Transport-Security "max-age=31536000" always;
+    add_header X-Content-Type-Options nosniff always;
+    add_header Referrer-Policy strict-origin-when-cross-origin always;
+
+    location ~ ^/web/database { return 403; }
+
+    location ~ ^/(crm_web_form/lead|api/v1/leads)\$ {
+        limit_req zone=msf_forms burst=20 nodelay;
+        limit_req_status 429;
+        proxy_pass http://msf_odoo;
+    }
+
+    location /websocket {
+        proxy_pass http://msf_odoo_bus;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade \$http_upgrade;
+        proxy_set_header Connection \$connection_upgrade;
+    }
+
+    location / { proxy_pass http://msf_odoo; proxy_redirect off; }
+
+    gzip on;
+    gzip_types text/css text/plain application/json application/javascript text/xml;
+}
+NGINX_SITE
+    ln -sf /etc/nginx/sites-available/msf_crm /etc/nginx/sites-enabled/msf_crm
+    rm -f /etc/nginx/sites-enabled/default
+    nginx -t >/dev/null 2>&1 || die "configuration nginx invalide (nginx -t)"
+    systemctl reload nginx
+    ok "HTTPS actif sur https://$PUBLIC_IP"
+    warn "certificat auto-signé : le navigateur affichera une alerte à accepter une fois."
+    warn "empreinte SHA-256 à vérifier : $(openssl x509 -in /etc/nginx/ssl/msf_crm.crt -noout -fingerprint -sha256 | cut -d= -f2)"
+}
+
 # ---------------------------------------------------------------- 6. sauvegardes
 install_backups() {
     log "Sauvegarde quotidienne ($BACKUP_KEEP_DAYS jours) dans $BACKUP_DIR"
@@ -475,7 +565,11 @@ EOF
 # -------------------------------------------------------------- commandes
 cmd_install() {
     require_root
-    [[ -n "$DOMAIN" || $WITH_SYSTEM -eq 0 ]] || die "--domain est requis (ex. --domain crm.exemple.ma)."
+    [[ -n "$DOMAIN" || -n "$PUBLIC_IP" || $WITH_SYSTEM -eq 0 ]] \
+        || die "indiquez --domain crm.exemple.ma, ou --ip <adresse IP publique> si vous n'avez pas de domaine."
+    if [[ -n "$PUBLIC_IP" ]]; then
+        [[ "$PUBLIC_IP" =~ ^[0-9]{1,3}(\.[0-9]{1,3}){3}$ ]] || die "--ip attend une adresse IPv4 (ex. 203.0.113.10)."
+    fi
     install_system
     fetch_code
     write_config
